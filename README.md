@@ -115,6 +115,13 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Il browser attiva l'audio solo dopo un tocco o un tasto.
 - Sotto i 430px il titolo della barra si adatta. A 320px va su due righe.
 
+## Pubblicazione
+
+- Il gioco va su https://merry-christmas-game-2026.netlify.app/.
+- L'anteprima del link usa i tag Open Graph in `index.html` e l'immagine `assets/og.jpg` (1200x630).
+- Se cambia l'indirizzo, aggiorna `og:image` e `twitter:image`.
+- Non c'è `og:url`, così il link condiviso tiene il nome in `?u=`.
+
 ## Architettura
 
 - `index.html`: markup di tutte le schermate.
