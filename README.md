@@ -1,0 +1,164 @@
+# Liar
+
+Gioco di logica natalizio. Babbo Natale e i suoi abitanti.
+
+Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
+
+## Stato
+
+- Quattro schermate: home, gioco, scena di Babbo Natale, auguri.
+- La grafica è pensata prima per i telefoni.
+- La home ha titolo, i nove abitanti dietro la neve e tre livelli.
+- Nella home la fila dietro ha le figure intere. La fila davanti ha i soli visi.
+- La neve davanti è quasi piana: tutti i visi si vedono fino al mento.
+- Le occhiate degli abitanti nella home usano `--ex` (`home.css`).
+- In orizzontale la home ha due colonne.
+- Lo sfondo ha cielo, colline e abeti (`.sky` e `.hills` in `index.html`).
+- La scena finale è un livello a scorrimento, rifatto da zero su canvas.
+- La scena dura 20 s.
+- Babbo esce di casa, corre, salta, scivola sul ghiaccio e raccoglie cinque regali.
+- L'ultimo salto parte da una rampa e va al rallentatore.
+- Babbo prende ogni regalo in mano e lo lancia sopra il cappello, dentro il sacco.
+- Babbo atterra sulla slitta, ride e parte.
+- Dall'atterraggio in poi la slitta sullo schermo non arretra mai. Richiesta dell'utente.
+- La slitta corre a destra, sale ed esce dallo schermo.
+- Poi la slitta rientra da destra, più piccola, e va verso la luna. Richiesta dell'utente.
+- La salita verso la luna è dolce. La luna è bassa e la slitta rientra poco più sotto. Richiesta dell'utente.
+- La slitta rimpicciolisce con la distanza e sparisce davanti alla luna.
+- Un luccichio sulla luna chiude la scena.
+- L'utente ha bocciato ribaltamento e giri nel cielo.
+- Il cielo passa dal giorno al tramonto alla notte.
+- Tutti i nove abitanti sono già lungo la strada, a distanza uguale dalla casa alla slitta, e fanno il tifo quando Babbo è vicino.
+- Cinque contatori in alto si accendono a ogni regalo.
+- Chi ha attivato la riduzione dei movimenti salta la scena.
+- La view finale resta di notte, come la fine della scena (classe `night` su `body`).
+- La view finale mostra la casa e l'albero della scena. Sotto i 758px di altezza spariscono.
+- Le regole si aprono dal basso sui telefoni.
+- Tra home, gioco e auguri passa una nevicata: si infittisce, vela lo schermo e poi si dirada.
+- L'ingresso nel gioco è calmo: passaggio lento e carte già al loro posto.
+- Con una nuova partita le carte tornano a Babbo e si ridistribuiscono senza rimbalzi.
+- Il percorso di Babbo è sgombro: non ci sono catasta, muretto e albero.
+- Nella home una scintilla scrive il titolo.
+- Gli abitanti partono tutti sotto la neve e spuntano uno alla volta. `--n` in `index.html` è il turno.
+- Una volta spuntati, gli abitanti restano fermi al loro posto. Fanno solo le mosse a riposo delle carte (`Cast.act`).
+- Al tocco un abitante fa la sua mossa e il suo verso.
+- Babbo distribuisce le carte dalla barra in basso. Con una nuova partita le carte tornano da lui.
+- Durante la partita le carte restano ferme. Si muovono solo i personaggi. Richiesta dell'utente.
+- Le carte si muovono solo quando entrano ed escono di scena.
+- Al tocco il colore si allarga dal dito.
+- Onesto: stelle dorate. Infiltrato: sbuffo di carbone.
+- L'aiuto è una stella cometa che vola dal titolo alla casella.
+- L'errore scuote tutti i personaggi allo stesso modo, così non svela quali sono sbagliati.
+- La vittoria ha fuochi di stelle, un lampo di luce sulle carte e un'iride che si chiude su Babbo.
+- L'iride si riapre sulla porta di casa nella scena.
+- L'utente ha bocciato il filo di lucine sotto la barra di gioco.
+- L'avatar della renna (`#ch-reindeer`) resta frontale.
+- La casa è una baita di tronchi con tetto innevato (`#house` in `index.html`).
+- L'albero della scena è un disegno dedicato (`#tree`), senza faccia.
+- L'avatar dell'albero (`#ch-tree`) resta con la faccia.
+- Poi la view finale degli auguri.
+- La view finale ha titolo animato, quattro paragrafi e un solo tasto.
+- Il tasto torna alla Home.
+- Niente badge, coriandoli o Babbo Natale nella view finale.
+- Ogni personaggio dice l'intero indizio a modo suo.
+- Ogni frase deve far riconoscere chi parla anche senza il nome.
+- Elfo: capo reparto pacchi, inventari e timbri.
+- Renna: stanchissima, sbadigli e zoccoli.
+- Pupazzo: ha freddo e teme di sciogliersi.
+- Omino di zenzero: teme di essere mangiato.
+- Albero: vecchio e lento, parla con i puntini.
+- Orso: pigro e goloso di pesce.
+- Gufo: professore, dà del Lei.
+- Orsacchiotto: parla come un bimbo.
+- Volpe: sussurra e fa affari.
+- `VOICES` in `phrases.js`: lessico e da due a quattro modelli per ogni tipo di indizio.
+- Lessico: infiltrato, intruso, ladro, birbone, furfante, malfattore, cattivone, imbroglione.
+- Le regole spiegano che questi nomi indicano tutti un infiltrato.
+- Segnaposto nei modelli: `{r}`, `{bad}`, `{good}`, `{sg}`, `{pl}`, `{apl}`, `{n}`, `{area}`.
+- Il gioco sceglie a caso tra i modelli entro 7 caratteri (`CLUE_TOL`) da `CLUE_LEN` (54).
+- Le deposizioni misurano 46-63 caratteri, in media 54.
+- `PHRASES`: tre frasi per stato nella barra. Il gioco non ripete l'ultima.
+- Le frasi della barra hanno al massimo 78 caratteri.
+- Ogni personaggio ha quattro mosse sue: onesto, infiltrato, dubbio e riposo.
+- La mossa parte sulla carta e nella barra in basso.
+- A riposo si muove una carta alla volta, a caso. Non dà indizi sulla soluzione.
+- Alla vittoria tutti i personaggi fanno la loro mossa.
+- Le card non hanno icona di stato (`.stamp` rimosso). Lo stato si vede dal colore.
+- Il font delle deposizioni non scende mai sotto 12px (`CLUE_MIN_PX` in `game.js`).
+- Se a 12px il testo non ci sta, `fitAll` prova cinque livelli (`data-tight` sulla griglia).
+- Livelli 1-3: avatar sempre più piccolo. L'avatar resta visibile.
+- Livello 4: la griglia ha altezza minima e scorre. Serve per i telefoni in orizzontale.
+- Le deposizioni occupano fino a 5 righe su mobile e 3 su desktop.
+- La dimensione massima è 16px su mobile e 19px su desktop.
+- Avatar e nomi sono allineati in alto nella card.
+- Provato con 14-20 griglie per misura: nessun testo tagliato.
+- Misure provate: 320x568, 360x560, 360x640, 375x667, 390x664, 412x780, 667x375, 844x390, 800x600, 768x1024, 1280x800.
+- Nelle deposizioni i nomi lunghi sono accorciati: "il pupazzo", "l'omino di zenzero", "la volpe".
+- Il gioco ha suoni a tema natalizio: sonagli, carillon, glockenspiel, celesta, arpa, contrabbasso, archi, legno, neve e voce di Babbo.
+- Al tocco di una casella si sente solo il verso del personaggio, anche se è bloccata.
+- Il verso cambia con lo stato: naturale per dubbio, acuto e doppio per onesto, grave e cupo per infiltrato.
+- Ci sono suoni per griglia nuova, aiuto, errore ("oh-oh").
+- L'utente approva la canzone finale: non cambiare note e tempo.
+- La vittoria suona "Joy to the World" (3 s).
+- La scena suona "Jingle Bells" al carillon con arpa, contrabbasso e archi.
+- La scena ha anche passi, salti, prese, "Ho ho ho" e sonagli.
+- La musica della scena si abbassa quando Babbo parla e quando la slitta parte.
+- I sonagli seguono la slitta: vanno a destra e si allontanano.
+- Il suono della presa sale di nota a ogni regalo.
+- La view finale suona "We Wish You a Merry Christmas" (7 s).
+- Le melodie sono di pubblico dominio.
+- I suoni sono calcolati dal codice. Non ci sono file audio.
+- C'è musica solo nella vittoria, nella scena e negli auguri.
+- I suoni sono attivi al primo avvio.
+- Il tasto muto è nella home e nella barra di gioco.
+- La scelta del muto resta salvata (`liar-muted` in `localStorage`).
+- Il browser attiva l'audio solo dopo un tocco o un tasto.
+- Sotto i 430px il titolo della barra si adatta. A 320px va su due righe.
+
+## Architettura
+
+- `index.html`: markup di tutte le schermate.
+- `assets/game.js`: logica di gioco. `clueText` compone le deposizioni.
+- `assets/cast.js`: mosse dei personaggi (`MOVES`). Espone `Cast.figure` e `Cast.act`.
+- `Cast.figure` copia il disegno nella pagina, perché dentro `<use>` le parti non si animano da sole.
+- I disegni `#ch-*` hanno parti con classe `p-*` e il perno in `transform-origin`.
+- `assets/fx.js`: particelle, cometa, fuochi, nevicata e iride. Espone `FX`. Il suo canvas lavora solo quando serve.
+- `assets/css/anim.css`: movimenti di tutte le schermate. `--spring` è la curva dei rimbalzi.
+- `S.run` in `game.js` cambia a ogni partita e annulla gli effetti rimasti in coda.
+- `fitText` misura con `offsetHeight`, che non risente delle animazioni.
+- `assets/scene.js`: motore della scena finale. Espone `SantaScene.prepare`, `play`, `stop`, `plan` e `still`.
+- `step()` simula a passo fisso di 1/120 s. `draw()` disegna soltanto.
+- Il livello è descritto da `ICE`, `HILL`, `JUMPS`, `GIFTS` e `FANS` in `scene.js`.
+- `farAt` e `farSled` in `scene.js` disegnano il volo verso la luna. I tempi sono `T_OUT`, `T_BACK`, `T_MOON` e `T_END`.
+- `camera` in `scene.js` lega l'inquadratura alla slitta (`FRAME`, `cam.keep`). `GRAB`, `TOSS` e `HOLD` regolano le prese.
+- "Jingle Bells" finisce quando la slitta esce (`away`). Poi restano solo i sonagli, sempre più lontani.
+- La casualità ha un seme fisso. La scena è sempre uguale.
+- Un giro a vuoto (`plan`) calcola durata e suoni prima dell'avvio.
+- Babbo è disegnato dal codice. Casa, renne e tifosi vengono dagli SVG di `index.html`.
+- Se i fotogrammi sono lenti, la scena abbassa la risoluzione.
+- `?debug&scene` apre subito la scena.
+- `SantaScene.still(canvas, secondi, larghezza, altezza)` disegna un istante fermo.
+- `assets/instruments.js`: strumenti e voci. Calcola i campioni e il riverbero con sola matematica.
+- `assets/sound.js`: mixer, effetti e musica. Espone `SFX.play`, `SFX.scene`, `SFX.stop` e `SFX.toggle`.
+- I campioni si calcolano in un Worker all'apertura (`warmUp`). Senza Worker si usano i momenti liberi.
+- Un campione mancante si calcola prima di suonare. Le note partono sempre a tempo.
+- L'uscita audio ha riverbero, taglio dei bassi, compressore e limitatore.
+- `ROOM` in `sound.js` regola il riverbero di ogni suono. `SCENE` regola musica e sonagli della scena.
+- `LEVEL` in `sound.js` bilancia i volumi.
+- `SFX.scene` riceve gli eventi da `SantaScene.info` e programma la scena a blocchi sull'orologio audio.
+- Con `?debug` i suoni riprodotti finiscono in `window.__sfx`.
+- Con `?debug`, `SFX.bounce(nome)` calcola un suono senza riprodurlo e restituisce i due canali.
+- Con `?debug`, `SFX.misses` elenca i campioni non pronti in tempo.
+- `assets/phrases.js`: testi. `VOICES` sono le deposizioni. `PHRASES` sono le frasi della barra. `END_MESSAGE` è un array di paragrafi.
+- `assets/css/`: stili per schermata. La view finale è in `end.css`.
+- `assets/css/fonts.css`: dichiara i font locali.
+- `assets/fonts/`: font Figtree (testi) e Playfair Display corsivo (titoli) in formato woff2, con le licenze.
+- I font hanno licenza SIL Open Font License 1.1. I file `OFL-*.txt` vanno distribuiti con il gioco.
+- Il gioco non fa richieste a Google Fonts.
+- `.backup/`: copie di sicurezza prima delle modifiche.
+
+## Prossimi compiti
+
+- Ascoltare i suoni su un dispositivo reale e regolare volumi e timbri.
+- Provare la nuova grafica e la fluidità della scena su un telefono reale, anche con Safari.
+- Far rileggere le frasi all'utente e correggere quelle che non convincono.

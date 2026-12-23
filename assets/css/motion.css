@@ -1,0 +1,180 @@
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .flake {
+    display: none;
+  }
+
+  .ey,
+  .glow,
+  .tw {
+    animation: none !important;
+  }
+
+  .fx {
+    display: none;
+  }
+}
+
+/* Babbo Natale nella scelta della difficoltà: solo espressioni, una per livello */
+
+/* stato di riposo (vale anche con le animazioni ridotte) */
+.sb-wink,
+.sb-happy,
+.sb-laugh {
+  opacity: 0;
+}
+
+/* facile: sorride, fa l'occhiolino, poi ride di gusto */
+.sb-smile { animation: sb-smile 4s infinite; }
+.sb-eye-l { animation: sb-eye-l 4s infinite; }
+.sb-eye-r { animation: sb-eye-r 4s infinite; }
+.sb-wink { animation: sb-wink 4s infinite; }
+.sb-happy { animation: sb-happy 4s infinite; }
+.sb-laugh { transform-origin: 32px 45.4px; animation: sb-laugh 4s ease-in-out infinite; }
+
+.lv-easy .lv-av {
+  --stache: sb-stache-laugh;
+  --cheeks: sb-cheeks;
+}
+
+.sb-stache { transform-box: fill-box; transform-origin: 50% 50%; animation: var(--stache, none) 4s ease-in-out infinite; }
+.sb-cheeks { transform-box: fill-box; transform-origin: 50% 50%; animation: var(--cheeks, none) 4s ease-in-out infinite; }
+
+@keyframes sb-smile {
+  0%, 47%, 93%, 100% { opacity: 1; }
+  48%, 92% { opacity: 0; }
+}
+
+@keyframes sb-eye-l {
+  0%, 47%, 93%, 100% { opacity: 1; }
+  48%, 92% { opacity: 0; }
+}
+
+@keyframes sb-eye-r {
+  0%, 17%, 34%, 47%, 93%, 100% { opacity: 1; }
+  18%, 33%, 48%, 92% { opacity: 0; }
+}
+
+@keyframes sb-wink {
+  0%, 17%, 34%, 100% { opacity: 0; }
+  18%, 33% { opacity: 1; }
+}
+
+@keyframes sb-happy {
+  0%, 47%, 93%, 100% { opacity: 0; }
+  48%, 92% { opacity: 1; }
+}
+
+@keyframes sb-laugh {
+  0%, 47%, 93%, 100% { opacity: 0; transform: scaleY(.3); }
+  50%, 62%, 74%, 86% { opacity: 1; transform: scaleY(1.1); }
+  56%, 68%, 80% { opacity: 1; transform: scaleY(.65); }
+}
+
+@keyframes sb-stache-laugh {
+  0%, 47%, 93%, 100% { transform: none; }
+  50%, 62%, 74%, 86% { transform: translateY(-2px); }
+  56%, 68%, 80% { transform: translateY(-.4px); }
+}
+
+@keyframes sb-cheeks {
+  0%, 47%, 93%, 100% { transform: none; }
+  50%, 86% { transform: scale(1.12, 1.35); }
+}
+
+/* medio: ci pensa su */
+.sb-gaze { animation: sb-gaze 4s ease-in-out infinite; }
+.sb-brow-l { animation: sb-brow-l 4s ease-in-out infinite; }
+.sb-brow-r { transform-box: fill-box; transform-origin: 50% 50%; animation: sb-brow-r 4s ease-in-out infinite; }
+.sb-mouth { transform-origin: 32px 47px; animation: sb-mouth 4s ease-in-out infinite; }
+.lv-medium .lv-av { --stache: sb-stache-hmm; }
+
+@keyframes sb-gaze {
+  0%, 8%, 88%, 100% { transform: none; }
+  18%, 38% { transform: translate(-1.2px, -.4px); }
+  50%, 70% { transform: translate(1.2px, -.4px); }
+}
+
+@keyframes sb-brow-l {
+  0%, 46%, 76%, 100% { transform: none; }
+  54%, 70% { transform: translateY(.5px); }
+}
+
+@keyframes sb-brow-r {
+  0%, 46%, 80%, 100% { transform: none; }
+  54%, 72% { transform: translateY(-1.4px) rotate(-7deg); }
+}
+
+@keyframes sb-mouth {
+  0%, 10%, 88%, 100% { transform: none; }
+  20%, 38% { transform: translateX(-2.4px) rotate(-8deg); }
+  50%, 72% { transform: translateX(2.4px) rotate(8deg); }
+}
+
+@keyframes sb-stache-hmm {
+  0%, 10%, 88%, 100% { transform: none; }
+  20%, 38% { transform: translateX(-1.4px) rotate(-4deg); }
+  50%, 72% { transform: translateX(1.4px) rotate(4deg); }
+}
+
+/* difficile: stordito dal troppo pensare, gli gira la testa */
+.sb-head {
+  transform-origin: 32px 58px;
+  animation: sb-sway 2.4s ease-in-out infinite;
+}
+
+.sb-spin {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: sb-spin 1.6s linear infinite;
+}
+
+.sb-spin-r { animation-direction: reverse; }
+.sb-tongue { transform-origin: 35px 47px; animation: sb-tongue 2.4s ease-in-out infinite; }
+
+/* le stelline girano sopra la testa */
+.sb-orbit { animation: sb-orbit 2.4s linear infinite; }
+.sb-o1 { transform: translate(52px, 10px); }
+.sb-o2 { transform: translate(22px, 13.5px); animation-delay: -.8s; }
+.sb-o3 { transform: translate(22px, 6.5px); animation-delay: -1.6s; }
+
+@keyframes sb-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes sb-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sb-tongue {
+  0%, 100% { transform: scaleY(.6); }
+  50% { transform: scaleY(1.15); }
+}
+
+/* ellisse: davanti più grande, dietro più piccolo */
+@keyframes sb-orbit {
+  0%, 100% { transform: translate(54px, 10px) scale(1); }
+  12.5% { transform: translate(47.6px, 13.2px) scale(1.12); }
+  25% { transform: translate(32px, 14.5px) scale(1.2); }
+  37.5% { transform: translate(16.4px, 13.2px) scale(1.12); }
+  50% { transform: translate(10px, 10px) scale(1); }
+  62.5% { transform: translate(16.4px, 6.8px) scale(.85); }
+  75% { transform: translate(32px, 5.5px) scale(.75); }
+  87.5% { transform: translate(47.6px, 6.8px) scale(.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lv-av svg,
+  [class^="sb-"] {
+    animation: none !important;
+  }
+}

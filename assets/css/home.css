@@ -1,0 +1,300 @@
+/* ---------- 1. home: titolo, abitanti che spuntano dalla neve, scelta difficoltà ---------- */
+#screen-intro {
+  padding: 0;
+  align-items: stretch;
+}
+
+.home {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.brand {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: calc(16px + var(--safe-t)) 18px 10px;
+}
+
+.wordmark {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 11vw, 3.4rem);
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.wordmark .w2 {
+  color: var(--red-d);
+}
+
+/* con il nome del giocatore: se è lungo va a capo */
+/* con il nome resta solo il saluto */
+.wordmark.named small {
+  display: none;
+}
+
+.wordmark.named {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.wordmark.named.long {
+  font-size: clamp(1.6rem, 8vw, 2.4rem);
+}
+
+.wordmark small {
+  display: block;
+  margin-top: 10px;
+  font-family: "Figtree", system-ui, sans-serif;
+  font-style: normal;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* i sospettati: due file, quella davanti copre quella dietro */
+.cast {
+  position: relative;
+  flex: none;
+  margin-bottom: 14px;
+  width: min(100%, 440px);
+  padding: 0 10px;
+}
+
+.cast-row {
+  display: flex;
+  justify-content: center;
+}
+
+.cast-row svg {
+  flex: none;
+  width: 21%;
+  aspect-ratio: 1;
+  --ex: 1.8px;      /* si guardano intorno, sospettosi */
+}
+
+.cast .front {
+  position: relative;
+  margin-top: -2.5%;     /* i corpi della fila dietro restano visibili */
+}
+
+.cast .front svg {
+  width: 20%;
+}
+
+/* cumulo più lontano, fra le due file */
+.drift-back {
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  width: calc(100vw + 4px);
+  height: 72%;          /* copre i piedi della fila dietro */
+  transform: translateX(-50%);
+  fill: #e6f1fa;        /* neve lontana: quasi bianca, velata dall'aria */
+}
+
+.home-snow {
+  flex: none;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px calc(18px + var(--safe-b));
+  background: linear-gradient(180deg, #fff, #eef6fd);
+}
+
+/* bordo del cumulo di neve, davanti ai personaggi */
+.drift {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: 40px;
+  fill: #fff;
+}
+
+.lead {
+  margin: 10px 0 14px;
+  font-size: 1rem;
+  line-height: 1.4;
+  max-width: 350px;
+  text-wrap: balance;
+}
+
+.levels {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 15px;
+  padding-top: 3px;
+}
+
+/* pulsanti innevati: piatti, neve diversa per livello (più è difficile, più nevica) */
+.diff-btn {
+  --c1: #e3f3d0;
+  --c2: #c8e5a8;
+  --cd: #5c8a35;
+  --lit: 34%;           /* quante stelle sono accese */
+  --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H112C118 3 110 10 97 9C83 8 79 16 64 13C51 11 47 19 34 16C22 14 14 22 0 24ZM212 0H276C284 3 279 8 267 8C255 7 251 13 239 10C229 8 208 4 212 0Z'/%3E%3C/svg%3E");
+  --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M140 22C170 20 182 11 207 13C224 14 231 4 251 5C272 6 280 13 300 8V22Z'/%3E%3C/svg%3E");
+  --flakes:
+    radial-gradient(circle at 47% 16%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 48%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 61% 83%, #fff 0 1.5px, transparent 2.5px);
+  position: relative;
+  overflow: hidden;     /* la neve segue il bordo arrotondato */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 86px;
+  padding: 15px 16px 9px 10px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--flakes), linear-gradient(180deg, var(--c1), var(--c2));
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px rgb(79 143 192 / .22), 0 4px 12px rgb(39 73 109 / .14);
+}
+
+.diff-btn::before,
+.diff-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.diff-btn::before {
+  top: 0;
+  height: 26px;
+  background: var(--cap) center / 100% 100% no-repeat;
+}
+
+.diff-btn::after {
+  bottom: 0;
+  height: 20px;
+  background: var(--drift) center / 100% 100% no-repeat;
+}
+
+.diff-btn.lv-medium {
+  --c1: #ffefcf;
+  --c2: #ffdc9f;
+  --cd: #a96a0c;
+  --lit: 67%;
+  --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H300V26C291 25 290 15 277 16C265 17 264 27 253 25C243 23 247 12 234 11C218 10 212 17 198 13C182 8 172 11 156 7C136 3 112 8 90 5C64 2 34 7 0 4Z'/%3E%3C/svg%3E");
+  --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 5C20 3 30 12 52 11C74 10 84 18 112 16C134 15 150 21 180 22H0Z'/%3E%3C/svg%3E");
+  --flakes:
+    radial-gradient(circle at 52% 78%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 62%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 80%, #fff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 95% 55%, #fff 0 1.5px, transparent 2.5px);
+}
+
+.diff-btn.lv-hard {
+  --c1: #ffe0e0;
+  --c2: #ffc2c4;
+  --cd: #c13c46;
+  --lit: 100%;
+  --cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H300V17C290 15 289 25 281 25C273 25 276 11 262 10C246 8 228 11 212 9C202 8 204 22 195 22C186 22 190 11 176 12C166 13 160 17 150 14C142 12 145 26 136 26C127 26 130 12 118 11C104 9 96 17 80 13C71 11 73 28 63 28C53 28 58 13 46 12C32 11 26 20 13 18C7 17 4 22 0 23Z'/%3E%3C/svg%3E");
+  --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 11C18 5 34 16 56 14C80 11 92 20 122 18C150 16 168 8 196 12C220 15 240 3 262 6C280 8 290 13 300 9V22H0Z'/%3E%3C/svg%3E");
+  --flakes:
+    radial-gradient(circle at 31% 62%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 47% 41%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 58% 80%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 37%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 68%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 89% 50%, #fff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 94% 76%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 66% 57%, #fff 0 1px, transparent 2px);
+}
+
+.diff-btn:active {
+  transform: scale(.97);
+  box-shadow: 0 2px 6px rgb(39 73 109 / .12);
+}
+
+.lv-av {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / .6);
+}
+
+.lv-av svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lv-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.lv-text b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1.32rem;
+  line-height: 1.1;
+}
+
+.lv-text b::after {
+  content: "★★★";
+  content: "★★★" / "";
+  font-size: .9rem;
+  letter-spacing: 1px;
+  color: transparent;
+  background: linear-gradient(90deg, var(--cd) var(--lit), rgb(39 73 109 / .18) var(--lit));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.lv-text small {
+  margin-top: 4px;
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.howto {
+  margin: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--blue);
+  background: #fff;
+  border: 2px solid #b9d6ec;
+}
+
+.howto:active {
+  background: #fff;
+}
+

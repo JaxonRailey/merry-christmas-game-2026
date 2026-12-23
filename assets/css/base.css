@@ -1,0 +1,243 @@
+/* ==========================================================
+   Merry Christmas Game 2026 — identità grafica
+   Ghiaccio e neve (azzurri chiari), cappello rosso di Babbo
+   Natale come firma, verde = Buono, rosso = Birichino.
+   Pensato per il touch: bersagli grandi, nessuno scroll.
+   ========================================================== */
+:root {
+  --ice-0: #f7fbff;
+  --ice-1: #eaf5ff;
+  --ice-2: #dcecf9;
+  --blue: #4f8fc0;
+  /* colore del marchio */
+  --blue-d: #3b6894;
+  /* testi */
+  --ink: #27496d;
+  /* titoli */
+  --red: #ff6b6b;
+  --red-d: #cc3442;
+  --red-pale: #ffe3e3;
+  --red-line: #ef6a6f;
+  --green: #8cc152;
+  --green-d: #4d7a1e;
+  --green-pale: #eaf6d6;
+  --green-line: #8cc152;
+  --gold: #f8c688;
+  --card-line: #e1eef9;
+  --shadow: 0 3px 0 rgba(79, 143, 192, .16);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* nessuna scrollbar visibile (lo scroll resta possibile dove serve) */
+html,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  font-family: "Figtree", system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--blue-d);
+  background: var(--ice-1);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+body[data-screen="game"] {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+svg {
+  display: block;
+}
+
+.ico {
+  width: 22px;
+  height: 22px;
+}
+
+.av {
+  width: 100%;
+  height: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* sfondo: cielo ghiacciato + colline di neve + neve che cade */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #a9d3f0 0%, #cfe7f8 38%, #eaf5ff 75%, var(--ice-0) 100%);
+}
+
+/* notte (auguri): si accende sotto la scena, che a quel punto è già notturna */
+.sky-night {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 9%, #fff, transparent),
+    radial-gradient(2px 2px at 27% 21%, #fff6d0, transparent),
+    radial-gradient(1.5px 1.5px at 44% 6%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 63% 16%, #fff, transparent),
+    radial-gradient(2px 2px at 81% 8%, #fff6d0, transparent),
+    radial-gradient(1.5px 1.5px at 92% 27%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 7% 38%, #fff, transparent),
+    radial-gradient(2px 2px at 95% 51%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 4% 63%, #fff6d0, transparent),
+    linear-gradient(180deg, #0e1742 0%, #26397a 62%, #4a62a8 100%);
+}
+
+.night .sky-night {
+  opacity: 1;
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 24vh;
+  min-height: 130px;
+}
+
+.hills .h1 { fill: #dcecf9; }
+.hills .pines { fill: #a5c8e2; }
+.hills .h2 { fill: #fff; }
+
+.night .hills .h1 { fill: #4359a0; }
+.night .hills .pines { fill: #263a7c; }
+.night .hills .h2 { fill: #a9bdea; }
+
+/* schermi bassi: le colline scendono, così la firma resta sul cielo */
+@media (max-height: 757px) {
+  .night .hills {
+    transform: translateY(55px);
+  }
+}
+
+@media (max-height: 640px) {
+  .night .hills {
+    display: none;
+  }
+}
+
+/* schermi larghi: disegno intero, abbassato, senza tagliare le cime */
+@media (min-width: 700px), (orientation: landscape) {
+  .sky .hills {
+    height: 37.5vw;
+    transform: translateY(45%);
+  }
+}
+
+/* la scena ha il suo terreno */
+[data-screen="scene"]:not(.night) .hills {
+  visibility: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+  animation: fall var(--d) linear infinite;
+  will-change: transform;
+}
+
+/* di notte la neve resta discreta dietro al testo */
+.night .snow {
+  opacity: .45;
+}
+
+body.festive .flake {
+  animation-duration: calc(var(--d) * .55);
+}
+
+.app {
+  position: relative;
+  z-index: 2;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(18px + var(--safe-t)) 18px calc(18px + var(--safe-b));
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: fade .45s ease backwards;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+

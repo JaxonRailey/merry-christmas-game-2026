@@ -1,0 +1,15 @@
+/* modalità debug (?debug): segnale sincero/bugiardo sulle caselle */
+.cell .dbg {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 5;
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 9px;
+  font: 700 11px/1.4 system-ui, sans-serif;
+  color: #fff;
+  pointer-events: none;
+}
+.cell .dbg-honest { background: #2e9e4f; }
+.cell .dbg-liar { background: #d93636; }

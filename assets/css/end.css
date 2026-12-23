@@ -1,0 +1,153 @@
+/* ---------- 3. auguri ---------- */
+#screen-end {
+  flex-direction: column;
+  padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.message-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  margin: auto 0;
+  padding: 8px 4px 16px;
+  text-align: center;
+  animation: fade 1s ease backwards;
+}
+
+.greeting {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 13.5vw, 4rem);
+  line-height: 1.2;
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(8, 14, 46, .5);
+}
+
+.greeting .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.greeting .ltr {
+  display: inline-block;
+}
+
+.greeting .word:nth-child(2) .ltr {
+  color: #ff8a8a;
+}
+
+.end-sep {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 1.1rem;
+  letter-spacing: .5em;
+  text-indent: .5em;
+}
+
+.end-text {
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+.end-text p {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #e6eeff;
+  opacity: 0;
+  animation: rise .9s ease forwards;
+  text-wrap: balance;
+}
+
+.end-text p:first-child {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+  animation-delay: 1.2s;
+}
+
+.end-text p:nth-child(2) { animation-delay: 1.7s; }
+.end-text p:nth-child(3) { animation-delay: 2.2s; }
+
+.end-text p:last-child {
+  margin-bottom: 0;
+  padding-top: 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  animation-delay: 2.8s;
+}
+
+.end-text p:last-child::before,
+.end-text p:last-child::after {
+  content: '✦';
+  color: var(--gold);
+  font-style: normal;
+  font-size: 1rem;
+}
+
+.end-text p:last-child::before {
+  margin-right: .5em;
+}
+
+.end-text p:last-child::after {
+  margin-left: .5em;
+}
+
+.end-sign {
+  margin: 14px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #fff;
+  opacity: 0;
+  animation: rise .9s ease 3.8s forwards;
+}
+
+.end-actions {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 20px;
+  opacity: 0;
+  animation: rise .9s ease 3.3s forwards;
+}
+
+#btn-home {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 0 #8fa6dc;
+}
+
+#btn-home:active {
+  box-shadow: 0 1px 0 #8fa6dc;
+}
+
+/* la casa di Babbo Natale sulla collina, la stessa della scena */
+.end-village {
+  position: relative;
+  flex: none;
+  width: min(48vw, 230px);
+  overflow: visible;
+  margin-bottom: 26px;
+}
+
+/* schermi bassi: prima il messaggio */
+@media (max-height: 757px) {
+  .end-village {
+    display: none;
+  }
+
+  .end-text p {
+    margin-bottom: 10px;
+    line-height: 1.42;
+  }
+}

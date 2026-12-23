@@ -1,0 +1,190 @@
+/* regole */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 38, 74, .6);
+}
+
+.sheet-card {
+  position: relative;
+  max-width: 380px;
+  width: 100%;
+  background: #fff;
+  border-radius: 26px;
+  padding: 24px 20px 22px;
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 20px 50px rgba(39, 73, 109, .35);
+  animation: fade .25s ease;
+}
+
+.sheet-card h3 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+
+.sheet-card .story {
+  margin: 0 0 14px;
+  font-size: .95rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chips,
+.mini {
+  flex: none;
+  width: 92px;
+}
+
+.mini {
+  height: 76px;
+  padding: 0 8px;
+}
+
+.chip {
+  display: block;
+  padding: 5px 0;
+  border: 2px solid var(--green-line);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--green-d);
+  background: var(--green-pale);
+}
+
+.chip.ko {
+  border-color: var(--red-line);
+  color: #b32a37;
+  background: var(--red-pale);
+}
+
+.sheet-card .tip {
+  margin: 14px 0 18px;
+  font-size: .95rem;
+  line-height: 1.4;
+}
+
+.sheet-card .pill {
+  width: 100%;
+}
+
+/* telefoni: le regole salgono dal basso, a portata di pollice */
+@media (max-width: 600px) {
+  .sheet {
+    align-items: flex-end;
+    padding: 20px 0 0;
+  }
+
+  .sheet-card {
+    max-width: none;
+    border-radius: 26px 26px 0 0;
+    padding-bottom: calc(22px + var(--safe-b));
+    animation: sheet-up .3s cubic-bezier(.2, .8, .3, 1);
+  }
+}
+
+/* suoni: tasto muto in home e nella barra di gioco */
+.home-tools {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.home-tools .howto {
+  margin: 0;
+}
+
+.home-tools .mute-btn {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+
+.mute-btn .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.mute-btn .snd-off,
+.mute-btn[aria-pressed="true"] .snd-on {
+  display: none;
+}
+
+.mute-btn[aria-pressed="true"] .snd-off {
+  display: block;
+}
+
+/* schermi stretti: con tre tasti nella barra il titolo va su due righe */
+@media (max-width: 430px) {
+  .nav-title {
+    text-align: center;
+  }
+
+  .nav-title b {
+    display: block;
+    font-size: clamp(.9rem, 4.15vw, 1.1rem);
+    line-height: 1.2;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+/* bottoni a pillola (schermata finale) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #3b76a8;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 0 #2a5a85;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2a5a85;
+}
+
+.pill.ghost {
+  background: #fff;
+  color: var(--blue);
+  border: 2px solid var(--ice-2);
+  box-shadow: 0 4px 0 rgba(79, 143, 192, .12);
+}
+
+.pill.big {
+  min-width: 210px;
+}
+
