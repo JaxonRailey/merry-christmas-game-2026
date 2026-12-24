@@ -174,9 +174,9 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 
 - Il gioco va su https://merry-christmas-game-2026.netlify.app/.
 - L'anteprima del link usa i tag Open Graph in `index.html` e l'immagine `assets/og.jpg` (1200x630).
-- L'immagine mostra la notte della scena, con luna e aurora.
-- Babbo Natale smaschera la volpe con la lente. Intorno ci sono tutti gli abitanti.
-- Il sorgente dell'immagine è in `.backup/og-source/` (`og.html`, `shot.js`, `out.py`). Non è in Git.
+- L'immagine è definitiva. Scelta dell'utente. Non proporre alternative.
+- Babbo Natale sorprende con la torcia l'orsacchiotto mascherato. Gli altri abitanti guardano dal buio.
+- Il sorgente è in `.backup/og-source/` (`og.html`, `shot.js`, `out.py`). Non è in Git.
 - Se cambia l'indirizzo, aggiorna `og:image` e `twitter:image`.
 - Se cambia l'immagine, aumenta `?v=` in `og:image` e `twitter:image`. Così i social non mostrano quella vecchia.
 - Non c'è `og:url`, così il link condiviso tiene il nome in `?u=`.
