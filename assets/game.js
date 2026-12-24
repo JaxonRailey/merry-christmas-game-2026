@@ -571,20 +571,24 @@ if (typeof document !== 'undefined') {
 
   const correctMark = i => S.level.sol[i] ? 2 : 1;
 
+  /* svela un infiltrato non ancora segnato; uno alla volta: finché la cometa è in volo si ignorano altre richieste */
+  let flying = -1;                              // partita (S.run) con la cometa in volo
   function hint() {
-    if (S.over) return;
-    const wrong = [];
-    S.level.sol.forEach((_, i) => { if (!S.locked[i] && S.marks[i] !== correctMark(i)) wrong.push(i); });
-    if (!wrong.length) { setMessage('Bravissimo! Tutte le tue caselle sono già giuste, continua pure così fino alla fine!', 'ok'); return; }
-    const i = pick(wrong);
+    if (S.over || dealing || FX.busy || flying === S.run) return;
+    const hidden = [];
+    S.level.sol.forEach((bad, i) => { if (bad && !S.locked[i] && S.marks[i] !== correctMark(i)) hidden.push(i); });
+    if (!hidden.length) { setMessage('Gli infiltrati sono già tutti segnati, ora controlla gli altri!', 'ok'); return; }
+    const i = pick(hidden);
+    flying = S.run;
     S.marks[i] = correctMark(i);
     S.locked[i] = true;
     SFX.play('hint');
     // la stella cometa vola dal titolo alla casella e la svela
     const run = S.run, [tx, ty] = FX.center(document.querySelector('.nav-title')), [bx, by] = FX.center($('grid').children[i]);
-    FX.comet([tx, ty], [bx, by], .75, () => { if (S.run === run) reveal(i); });
+    FX.comet([tx, ty], [bx, by], .75, () => { if (S.run === run) { flying = -1; reveal(i); } });
   }
   function reveal(i) {
+    if (S.over) return;                         // la griglia è già risolta: non coprire il messaggio di vittoria
     const [x, y, r] = FX.center($('grid').children[i]);
     paintCell(i);
     juice(i, S.marks[i]);
@@ -593,6 +597,14 @@ if (typeof document !== 'undefined') {
     const cc = S.level.cells[i], f = cc.gender === 'f', nm = cc.ref.charAt(0).toUpperCase() + cc.ref.slice(1);
     setMessage(nm + ' è ' + (S.level.sol[i] ? (f ? 'un’infiltrata' : 'un infiltrato') : (f ? 'onesta' : 'onesto')) + ': ti ho dato una mano, ma la casella ora resta bloccata.', 'info');
     autoCheck();
+  }
+
+  /* segna tutte le caselle nel modo giusto e chiude la partita come una vittoria normale */
+  function solveAll() {
+    if (S.over || !S.level || dealing || FX.busy) return;
+    toggleSheet(false);
+    S.marks.forEach((_, i) => { S.marks[i] = correctMark(i); paintCell(i); });
+    check();
   }
 
   function check() {
@@ -742,13 +754,23 @@ if (typeof document !== 'undefined') {
   $('btn-new').addEventListener('click', () => {
     FX.play($('btn-new').querySelector('.ico'), [{ transform: 'rotate(0)' }, { transform: 'rotate(400deg)', offset: .75 }, { transform: 'rotate(360deg)' }], { duration: 650 });
     $('grid').classList.remove('won'); newLevel(); });
-  /* easter egg: tenendo premuto il titolo della barra per 3 secondi si attiva il suggerimento */
+  /* easter egg sul titolo della barra: due tocchi rapidi svelano un infiltrato, 3 secondi di pressione risolvono tutto */
   (function () {
     const title = document.querySelector('.nav-title');
-    let timer = 0;
+    let timer = 0, lastTap = 0;
     const stop = () => { clearTimeout(timer); timer = 0; };
-    title.addEventListener('pointerdown', () => { stop(); timer = setTimeout(() => { timer = 0; hint(); }, 3000); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => title.addEventListener(ev, stop));
+    title.addEventListener('pointerdown', e => {
+      stop();
+      if (e.button) return;                     // solo tasto principale o dito
+      timer = setTimeout(() => { timer = 0; lastTap = 0; solveAll(); }, 3000);
+    });
+    title.addEventListener('pointerup', () => {
+      if (!timer) return;                       // pressione lunga già scattata: non è un tocco
+      stop();
+      const now = performance.now();
+      if (now - lastTap < 400) { lastTap = 0; hint(); } else lastTap = now;
+    });
+    ['pointerleave', 'pointercancel'].forEach(ev => title.addEventListener(ev, stop));
     title.addEventListener('contextmenu', e => e.preventDefault());
   })();
   const sheet = $('sheet');
@@ -760,6 +782,21 @@ if (typeof document !== 'undefined') {
   };
   $('btn-howto').addEventListener('click', () => { SFX.play('ui'); toggleSheet(true); });
   sheet.addEventListener('click', () => toggleSheet(false));
+  /* avviso animazioni ridotte: si apre da solo la prima volta, poi resta il tasto in home */
+  const note = $('motion-note');
+  const showMotion = still => {
+    $('btn-motion').hidden = !still;
+    if (!still) { note.hidden = true; return; }
+    try {
+      if (localStorage.getItem('liar-motion-seen')) return;
+      localStorage.setItem('liar-motion-seen', '1');
+    } catch (e) {}
+    note.hidden = false;
+  };
+  $('btn-motion').addEventListener('click', () => { SFX.play('ui'); note.hidden = false; });
+  note.addEventListener('click', () => { note.hidden = true; });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => showMotion(e.matches));
+  showMotion(FX.still);
   $('btn-menu').addEventListener('click', () => { toggleSheet(false); goHome(); });
   $('btn-home').addEventListener('click', goHome);
 

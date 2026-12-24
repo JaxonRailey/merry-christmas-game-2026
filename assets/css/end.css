@@ -18,9 +18,8 @@
 }
 
 .greeting {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
+  font-family: "Fredoka", "Figtree", sans-serif;
+  font-weight: 600;
   font-size: clamp(2.6rem, 13.5vw, 4rem);
   line-height: 1.2;
   margin: 0;
@@ -79,9 +78,8 @@
 .end-text p:last-child {
   margin-bottom: 0;
   padding-top: 6px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
+  font-family: "Fredoka", "Figtree", sans-serif;
+  font-weight: 600;
   animation-delay: 2.8s;
 }
 
@@ -103,9 +101,8 @@
 
 .end-sign {
   margin: 14px 0 0;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
+  font-family: "Fredoka", "Figtree", sans-serif;
+  font-weight: 600;
   font-size: 1.3rem;
   color: #fff;
   opacity: 0;

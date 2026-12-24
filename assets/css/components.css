@@ -27,8 +27,6 @@
 .sheet-card h3 {
   text-align: center;
   margin-bottom: 8px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
   font-weight: 700;
   font-size: 1.6rem;
   color: var(--ink);
@@ -124,6 +122,31 @@
   width: 44px;
   padding: 0;
   justify-content: center;
+}
+
+/* con "Animazioni" i tasti sono tre: stanno su una riga anche a 320px */
+.home-tools > * {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .home-tools {
+    gap: 6px;
+  }
+
+  .home-tools .howto:not(.mute-btn) {
+    gap: 5px;
+    padding: 0 11px;
+    font-size: .88rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .home-tools .howto:not(.mute-btn) {
+    padding: 0 9px;
+    font-size: .8rem;
+  }
 }
 
 .mute-btn .ico {

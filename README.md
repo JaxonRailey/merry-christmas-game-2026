@@ -9,6 +9,7 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Quattro schermate: home, gioco, scena di Babbo Natale, auguri.
 - La grafica è pensata prima per i telefoni.
 - La home ha titolo, i nove abitanti dietro la neve e tre livelli.
+- Nella home "Merry Christmas Game" sta su una riga. Richiesta dell'utente.
 - Nella home la fila dietro ha le figure intere. La fila davanti ha i soli visi.
 - La neve davanti è quasi piana: tutti i visi si vedono fino al mento.
 - Le occhiate degli abitanti nella home usano `--ex` (`home.css`).
@@ -31,6 +32,9 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Tutti i nove abitanti sono già lungo la strada, a distanza uguale dalla casa alla slitta, e fanno il tifo quando Babbo è vicino.
 - Cinque contatori in alto si accendono a ogni regalo.
 - Chi ha attivato la riduzione dei movimenti salta la scena.
+- Con la riduzione dei movimenti attiva, un avviso (`#motion-note`) spiega come toglierla. Richiesta dell'utente.
+- L'avviso si apre da solo solo la prima volta (`liar-motion-seen` in `localStorage`). Un tocco lo chiude.
+- Poi, con le animazioni ridotte, il tasto "Animazioni" nella home (`#btn-motion`) lo riapre.
 - La view finale resta di notte, come la fine della scena (classe `night` su `body`).
 - La view finale mostra la casa e l'albero della scena. Sotto i 758px di altezza spariscono.
 - Le regole si aprono dal basso sui telefoni.
@@ -48,6 +52,9 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Al tocco il colore si allarga dal dito.
 - Onesto: stelle dorate. Infiltrato: sbuffo di carbone.
 - L'aiuto è una stella cometa che vola dal titolo alla casella.
+- Scorciatoie nascoste sul titolo della barra di gioco, per uso dell'utente. Le regole non le citano.
+- Due tocchi rapidi sul titolo svelano e bloccano un infiltrato non ancora segnato.
+- Tre secondi di pressione sul titolo risolvono tutta la griglia e avviano la vittoria.
 - L'errore scuote tutti i personaggi allo stesso modo, così non svela quali sono sbagliati.
 - La vittoria ha fuochi di stelle, un lampo di luce sulle carte e un'iride che si chiude su Babbo.
 - L'iride si riapre sulla porta di casa nella scena.
@@ -121,6 +128,8 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - L'anteprima del link usa i tag Open Graph in `index.html` e l'immagine `assets/og.jpg` (1200x630).
 - Se cambia l'indirizzo, aggiorna `og:image` e `twitter:image`.
 - Non c'è `og:url`, così il link condiviso tiene il nome in `?u=`.
+- `netlify/edge-functions/saluto.js` cambia il titolo dell'anteprima in "Buon Natale {nome}" quando c'è `?u=` o `?user=`.
+- La funzione si pubblica da Git o con la CLI di Netlify.
 
 ## Architettura
 
@@ -159,7 +168,7 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - `assets/phrases.js`: testi. `VOICES` sono le deposizioni. `PHRASES` sono le frasi della barra. `END_MESSAGE` è un array di paragrafi.
 - `assets/css/`: stili per schermata. La view finale è in `end.css`.
 - `assets/css/fonts.css`: dichiara i font locali.
-- `assets/fonts/`: font Figtree (testi) e Playfair Display corsivo (titoli) in formato woff2, con le licenze.
+- `assets/fonts/`: font Figtree (testi) e Fredoka (titoli) in formato woff2, con le licenze.
 - I font hanno licenza SIL Open Font License 1.1. I file `OFL-*.txt` vanno distribuiti con il gioco.
 - Il gioco non fa richieste a Google Fonts.
 - `.backup/`: copie di sicurezza prima delle modifiche.

@@ -154,7 +154,6 @@
       <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.2 9.6a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1-1.5 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.5V13l3 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     </defs>
@@ -179,7 +178,7 @@
     <section id="screen-intro" class="screen active">
       <div class="home">
         <header class="brand">
-          <h1 class="wordmark"><span class="w1">Merry</span> <span class="w2">Christmas</span><small>Game</small></h1>
+          <h1 class="wordmark"><span class="w1">Merry</span> <span class="w2">Christmas</span> <small>Game</small></h1>
         </header>
 
         <!-- gli abitanti, tutti sospettati, spuntano da dietro la neve -->
@@ -194,8 +193,9 @@
         <p class="lead">Al villaggio di Babbo Natale si sono infiltrati dei ladri per rubare i doni. Tutti gli abitanti sono stati interrogati uno ad uno. Metti insieme le deposizioni e smascherali.</p>
 
         <div class="home-tools">
-          <button class="howto" id="btn-howto"><svg class="ico"><use href="#i-help"/></svg>Come si gioca</button>
+          <button class="howto" id="btn-howto">Come si gioca</button>
           <button class="howto mute-btn" type="button" aria-label="Silenzia i suoni" aria-pressed="false"><svg class="ico snd-on"><use href="#i-sound"/></svg><svg class="ico snd-off"><use href="#i-mute"/></svg></button>
+          <button class="howto motion-btn" id="btn-motion" type="button" hidden>Animazioni</button>
         </div>
 
         <div class="levels" id="diff-buttons">
@@ -273,6 +273,16 @@
         <li><svg class="mini" viewBox="0 0 62 62" aria-hidden="true"><g fill="#fff" stroke="#b9d6ec" stroke-width="1.5"><rect x="2" y="2" width="18" height="18" rx="4"/><rect x="42" y="2" width="18" height="18" rx="4"/><rect x="2" y="42" width="18" height="18" rx="4"/><rect x="42" y="42" width="18" height="18" rx="4"/></g><g fill="#cfe5f7" stroke="#4f8fc0" stroke-width="1.5"><rect x="22" y="2" width="18" height="18" rx="4"/><rect x="2" y="22" width="18" height="18" rx="4"/><rect x="42" y="22" width="18" height="18" rx="4"/><rect x="22" y="42" width="18" height="18" rx="4"/></g><rect x="22" y="22" width="18" height="18" rx="4" fill="#3b6894"/><text x="31" y="35" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">B2</text></svg><span><b>B2</b> = riga B, colonna 2. I suoi <b>vicini</b> sono su, giù, sinistra e destra (niente diagonali).</span></li>
       </ul>
       <p class="tip">Tocca una casella per cambiarla: Onesto (verde) → Infiltrato (rosso) → Dubbio. Lo zero conta come numero pari. Ladro, intruso, furfante, birbone, malfattore, imbroglione o cattivone: ognuno lo chiama a modo suo, ma è sempre un infiltrato.</p>
+      <button class="pill" type="button">Ho capito</button>
+    </div>
+  </div>
+
+  <!-- avviso: compare solo se il dispositivo chiede di ridurre le animazioni (game.js) -->
+  <div class="sheet" id="motion-note" role="dialog" aria-labelledby="motion-title" hidden>
+    <div class="sheet-card">
+      <h3 id="motion-title">Animazioni disattivate</h3>
+      <p class="story">Il tuo dispositivo chiede di ridurre le animazioni: la neve non cade, i personaggi restano fermi e la scena finale viene saltata.</p>
+      <p class="tip"><b>Android:</b> nelle impostazioni di accessibilità disattiva «Rimuovi animazioni».<br><b>iPhone:</b> Impostazioni → Accessibilità → Movimento → disattiva «Riduci movimento».</p>
       <button class="pill" type="button">Ho capito</button>
     </div>
   </div>

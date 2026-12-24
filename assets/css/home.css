@@ -21,14 +21,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-width: 100%;
+  width: 100%;
+  container-type: inline-size;
   padding: calc(16px + var(--safe-t)) 18px 10px;
 }
 
 .wordmark {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
+  font-family: "Fredoka", "Figtree", sans-serif;
+  font-weight: 600;
   font-size: clamp(2.1rem, 11vw, 3.4rem);
   line-height: 1.25;
   white-space: nowrap;
@@ -54,14 +54,14 @@
   font-size: clamp(1.6rem, 8vw, 2.4rem);
 }
 
+/* "Merry Christmas Game" su una riga: la misura segue la larghezza della colonna */
+.wordmark:not(.named) {
+  font-size: min(3.2rem, 9.4cqi);
+}
+
 .wordmark small {
-  display: block;
-  margin-top: 10px;
-  font-family: "Figtree", system-ui, sans-serif;
-  font-style: normal;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
+  display: inline-block;
+  font-size: inherit;
 }
 
 /* i sospettati: due file, quella davanti copre quella dietro */

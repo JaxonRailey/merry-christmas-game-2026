@@ -818,7 +818,7 @@ const SantaScene = (() => {
       const u = s.seatT - h; if (u < 0) return;
       const a = 1 - ramp(s.seatT, T_GO - .5, T_GO - .25); if (a <= 0) return;
       ctx.save(); ctx.globalAlpha = a; ctx.translate(SLED_X + 4 + i * 29, -104 - i * 7); ctx.rotate(-.17 + i * .15); ctx.scale(backOut(u / .22), backOut(u / .22));
-      ctx.font = 'italic 700 21px "Playfair Display", Georgia, serif'; ctx.textAlign = 'center';
+      ctx.font = '600 21px "Fredoka", "Figtree", sans-serif'; ctx.textAlign = 'center';
       ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; const w = i === 0 ? 'Ho' : i === 1 ? 'ho' : 'ho!'; ctx.strokeText(w, 0, 0); ctx.fillStyle = '#cc3442'; ctx.fillText(w, 0, 0); ctx.restore();
     });
 
