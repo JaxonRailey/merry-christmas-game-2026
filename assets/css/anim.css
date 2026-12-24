@@ -184,7 +184,7 @@
 /* ---------- carte ---------- */
 .cell {
   animation: none;
-  transition: background-color 0s .34s, border-color .3s, box-shadow .15s;
+  transition: background-color .25s, border-color .3s, box-shadow .15s;
 }
 
 .cell > * {
@@ -195,18 +195,6 @@
 .cell > .coord {
   position: absolute;
 }
-
-/* il colore nuovo si allarga dal punto toccato */
-.cell > .flood {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0;
-}
-
-.cell.neutral > .flood { background: #fff; }
-.cell.good > .flood { background: var(--green-pale); }
-.cell.bad > .flood { background: var(--red-pale); }
 
 .cell .avatar {
   transition: background .3s .12s;

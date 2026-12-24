@@ -62,14 +62,14 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Babbo distribuisce le carte dalla barra in basso. Con una nuova partita le carte tornano da lui.
 - Durante la partita le carte restano ferme. Si muovono solo i personaggi. Richiesta dell'utente.
 - Le carte si muovono solo quando entrano ed escono di scena.
-- Al tocco il colore si allarga dal dito.
+- Al tocco il colore della carta cambia in modo uniforme. Richiesta dell'utente.
 - Onesto: stelle dorate. Infiltrato: sbuffo di carbone.
 - L'aiuto è una stella cometa che vola dal titolo alla casella.
 - Scorciatoie nascoste sul titolo della barra di gioco, per uso dell'utente. Le regole non le citano.
 - Due tocchi rapidi sul titolo svelano e bloccano un infiltrato non ancora segnato.
 - Tre secondi di pressione sul titolo risolvono tutta la griglia e avviano la vittoria.
 - L'errore scuote tutti i personaggi allo stesso modo, così non svela quali sono sbagliati.
-- La vittoria ha fuochi di stelle e un lampo di luce sulle carte.
+- La vittoria ha un lampo di luce sulle carte. Niente fuochi e niente carte che volano via. Richiesta dell'utente.
 - Poi il gioco sfuma (1,1 s) e la scena appare in dissolvenza (1,4 s). Niente iride.
 - L'utente vuole un fade semplice tra gioco e scena. Ha scartato l'iride e l'uscita di Babbo Natale. Richiesta dell'utente.
 - L'utente ha bocciato il filo di lucine sotto la barra di gioco.
@@ -96,10 +96,11 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Lessico: infiltrato, intruso, ladro, birbone, furfante, malfattore, cattivone, imbroglione.
 - Le regole spiegano che questi nomi indicano tutti un infiltrato.
 - Segnaposto nei modelli: `{r}`, `{bad}`, `{good}`, `{sg}`, `{pl}`, `{apl}`, `{n}`, `{area}`.
-- Il gioco sceglie a caso tra i modelli entro 7 caratteri (`CLUE_TOL`) da `CLUE_LEN` (54).
-- Le deposizioni misurano 46-63 caratteri, in media 54.
+- Il gioco sceglie a caso tra i modelli entro 7 caratteri (`CLUE_TOL`) da `CLUE_LEN` (44).
+- I modelli delle deposizioni, compilati, misurano in media 44 caratteri.
+- Nei testi dei personaggi niente due punti. Usa "!" o "…". Richiesta dell'utente.
 - `PHRASES`: tre frasi per stato nella barra. Il gioco non ripete l'ultima.
-- Le frasi della barra hanno al massimo 78 caratteri.
+- Le frasi della barra hanno al massimo 78 caratteri, in media 44.
 - Ogni personaggio ha quattro mosse sue: onesto, infiltrato, dubbio e riposo.
 - La mossa parte sulla carta e nella barra in basso.
 - A riposo si muove una carta alla volta, a caso. Non dà indizi sulla soluzione.
@@ -155,7 +156,7 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - `assets/cast.js`: mosse dei personaggi (`MOVES`). Espone `Cast.figure` e `Cast.act`.
 - `Cast.figure` copia il disegno nella pagina, perché dentro `<use>` le parti non si animano da sole.
 - I disegni `#ch-*` hanno parti con classe `p-*` e il perno in `transform-origin`.
-- `assets/fx.js`: particelle, cometa, fuochi, nevicata e iride. Espone `FX`. Il suo canvas lavora solo quando serve.
+- `assets/fx.js`: particelle, cometa, nevicata e iride. Espone `FX`. Il suo canvas lavora solo quando serve.
 - `assets/css/anim.css`: movimenti di tutte le schermate. `--spring` è la curva dei rimbalzi.
 - `S.run` in `game.js` cambia a ogni partita e annulla gli effetti rimasti in coda.
 - `fitText` misura con `offsetHeight`, che non risente delle animazioni.

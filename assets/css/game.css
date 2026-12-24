@@ -116,7 +116,6 @@
   min-height: 64px;
   padding: 8px 14px calc(8px + var(--safe-b));
   background: #fff;
-  border-radius: 22px 22px 0 0;
   box-shadow: 0 -3px 0 rgba(79, 143, 192, .16);
 }
 

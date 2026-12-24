@@ -76,7 +76,12 @@
 .end-text p:nth-child(3) { animation-delay: 2.2s; }
 
 .end-text p:last-child {
-  margin-bottom: 0;
+  display: flex;                  /* stelline ai lati, a metà altezza, anche se la frase va a capo */
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  max-width: 16em;                /* le tiene vicine al testo */
+  margin: 0 auto;
   padding-top: 6px;
   font-family: "Fredoka", "Figtree", sans-serif;
   font-weight: 600;
@@ -89,14 +94,6 @@
   color: var(--gold);
   font-style: normal;
   font-size: 1rem;
-}
-
-.end-text p:last-child::before {
-  margin-right: .5em;
-}
-
-.end-text p:last-child::after {
-  margin-left: .5em;
 }
 
 .end-sign {

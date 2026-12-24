@@ -9,7 +9,7 @@ const FX = (() => {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.getElementById('fx'), ctx = canvas.getContext('2d');
   const STAR = new Path2D('M0 -6L1.7 -1.7 6 0 1.7 1.7 0 6 -1.7 1.7 -6 0 -1.7 -1.7Z');
-  const GOLD = ['#ffd95e', '#f6b82f', '#fff3c4'], PARTY = ['#ffd95e', '#ff7a7a', '#8cc152', '#8fc6ee', '#ffffff'];
+  const GOLD = ['#ffd95e', '#f6b82f', '#fff3c4'];
   const rnd = (a, b) => a + Math.random() * (b - a);
   let parts = [], jobs = [], raf = 0, last = 0, dpr = 1;
 
@@ -74,21 +74,6 @@ const FX = (() => {
     for (let i = 0; i < n; i++) add({ kind: 'puff', x: x + rnd(-width, width), y: y + rnd(-3, 3), vx: rnd(-70, 70), vy: -rnd(.2, 1) * (up || 60), g: 90, drag: 3, r: rnd(3, 8), life: rnd(.35, .7), c: color || '#fff' });
   }
   const ring = (x, y, r, c) => { if (!still.matches) add({ kind: 'ring', x: x, y: y, r: r, life: .5, c: c || '#ffd95e' }); };
-  /* fuoco d'artificio di stelle: sale, poi si apre */
-  function firework(x, y, wait) {
-    if (still.matches) return;
-    let t = -wait;
-    const y0 = window.innerHeight, up = .45;
-    jobs.push(dt => {
-      t += dt;
-      if (t < 0) return true;
-      const u = Math.min(1, t / up), py = y0 + (y - y0) * (1 - (1 - u) * (1 - u));
-      if (u < 1) { add({ x: x + rnd(-2, 2), y: py, vy: 40, r: rnd(3, 6), life: .4, c: GOLD[Math.random() * 3 | 0] }); return true; }
-      burst(x, y, 26, 330, PARTY); burst(x, y, 12, 170, GOLD); ring(x, y, 90, '#fff');
-      return false;
-    });
-    wake();
-  }
   /* cometa: va da un punto all'altro con un arco e la scia, poi chiama done() */
   function comet(from, to, secs, done) {
     if (still.matches) { done(); return; }
@@ -189,5 +174,5 @@ const FX = (() => {
   }
   function irisOff(screen) { night.hidden = true; screen.getAnimations().forEach(a => a.cancel()); }
 
-  return { burst, puff, ring, firework, comet, pen, play, over, curtain, iris, irisOff, center, GOLD, get still() { return still.matches; }, get busy() { return wiping; } };
+  return { burst, puff, ring, comet, pen, play, over, curtain, iris, irisOff, center, GOLD, get still() { return still.matches; }, get busy() { return wiping; } };
 })();

@@ -80,7 +80,7 @@ function evalClue(cl, cfg, g) {
   return false;
 }
 
-const CLUE_LEN = 54;   // lunghezza obiettivo: così tutte le deposizioni occupano due righe simili
+const CLUE_LEN = 44;   // lunghezza obiettivo: così tutte le deposizioni occupano due righe simili
 const CLUE_TOL = 7;    // scarto ammesso, per variare le frasi
 const GENERIC_FRAMES = ['Ve lo giuro: {c}!', 'Parola mia: {c}.', 'Fidatevi: {c}.'];   // solo per i test in Node, dove phrases.js non c'è
 const upFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
@@ -464,7 +464,7 @@ if (typeof document !== 'undefined') {
       b.type = 'button';
       b.dataset.i = i;
       b.innerHTML =
-        '<i class="flood"></i><span class="coord">' + c.coord + '</span>' +
+        '<span class="coord">' + c.coord + '</span>' +
         '<span class="avatar">' + Cast.figure(c.id) + '</span>' +
         '<span class="who">' + c.name + '</span>' +
         '<span class="clue"><span>' + c.text + '</span></span>';
@@ -519,14 +519,10 @@ if (typeof document !== 'undefined') {
     cardAct(n, 'idle');
   }, 2300);
 
-  /* la carta risponde al tocco restando ferma: il colore si allarga dal dito, si muove solo il personaggio */
+  /* la carta risponde al tocco restando ferma: si muove solo il personaggio, con le particelle dal dito */
   function juice(i, m, e) {
     const b = $('grid').children[i], [cx, cy, r] = FX.center(b);
     const x = e && e.clientX ? e.clientX : cx, y = e && e.clientX ? e.clientY : cy;
-    const at = ' at ' + (x - r.left).toFixed(0) + 'px ' + (y - r.top).toFixed(0) + 'px)';
-    FX.play(b.querySelector('.flood'), [
-      { opacity: 1, clipPath: 'circle(0px' + at }, { opacity: 1, clipPath: 'circle(' + Math.hypot(r.width, r.height).toFixed(0) + 'px' + at }
-    ], { duration: 360, easing: 'cubic-bezier(.3,.6,.4,1)' });
     cardAct(i, m);
     if (m === 1) { FX.burst(x, y, 11, 230); FX.ring(x, y, r.width * .55, '#8cc152'); }
     if (m === 2) { FX.puff(x, y, 12, 16, '#5b6684', 110); FX.ring(x, y, r.width * .5, '#ef6a6f'); }
@@ -647,14 +643,7 @@ if (typeof document !== 'undefined') {
     // la scena si calcola subito, durante la pausa, così quando parte non c'è nessun intoppo
     const run = S.run, w = window.innerWidth, h = window.innerHeight;
     const later = (ms, fn) => setTimeout(() => { if (S.run === run) fn(); }, ms);   // non se nel frattempo si è tornati al menu o ripartiti
-    [[.22, .3], [.8, .24], [.5, .42], [.16, .55], [.86, .5], [.5, .2]].forEach(([x, y], n) => FX.firework(w * x, h * y, .1 + n * .32));
     later(500, () => { if (!FX.still) startScene(); });
-    later(2550, () => {                                      // le carte volano via verso l'alto
-      [...$('grid').children].forEach((b, i) => FX.play(b, [
-        { transform: 'none', easing: 'ease-out' }, { transform: 'translateY(12px) scale(1.04,.92)', offset: .25, easing: 'cubic-bezier(.6,0,.9,.6)' },
-        { transform: 'translateY(-110vh) rotate(' + (i % 2 ? 14 : -14) + 'deg)' }
-      ], { duration: 560, delay: i * 35, fill: 'forwards' }));
-    });
     later(3100, () => {                                      // il gioco sfuma, poi sfuma dentro la scena
       FX.over(FX.play(screens.game, [{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }))
         .then(() => { if (S.run === run) playScene(); else FX.irisOff(screens.game); });
