@@ -197,8 +197,8 @@ const VOICES = {
       cN: ['Nella {area} ci sono {n} {pl}, che magazzino!', 'La {area} è da rifare, ha {n} {pl}', 'Ho rifatto l’inventario, {n} {pl} nella {area}'],
       rs: ['Io e {r} siamo alleati, stesso reparto', 'Io e {r}? Stessa squadra, timbrato!', 'Un fiocco solo per due, io e {r} siamo alleati'],
       rd: ['Io e {r} siamo rivali, nastri separati', 'Pacchi divisi, io e {r} siamo rivali', 'Con {r} non condivido squadra né scotch'],
-      po: ['Conta {apl} nella {area}, sono dispari', '{apl} nella {area}? Dispari, ho ricontato', 'La {area} ha un numero dispari di {pl}, dlin!'],
-      pe: ['Da inventario {apl} nella {area} sono pari', 'Quanti {pl} nella {area}? Un numero pari, dlin!', 'A verbale, nella {area} {apl} sono pari']
+      po: ['Dlin dlin! Nella {area} {apl} sono dispari', 'Ho ricontato, nella {area} {apl} sono dispari', 'A verbale, {apl} della {area} sono dispari'],
+      pe: ['Dlin dlin! Nella {area} {apl} sono pari', 'Ho ricontato, nella {area} {apl} sono pari', 'A verbale, {apl} della {area} sono pari']
     }
   },
   reindeer: {
@@ -220,8 +220,8 @@ const VOICES = {
       cN: ['Dall’alto vedo {n} {pl} nella {area}', 'La {area} ha {n} {pl}, che faticaccia', 'Uff, nella {area} ce ne sono {n}, di {pl}'],
       rs: ['Stesse redini, io e {r} facciamo squadra', 'Io e {r} facciamo squadra, uff, che bello', 'Uff, io e {r} stiamo dalla stessa parte'],
       rd: ['Io e {r} siamo rivali, e mi stanca pure', 'Io in volo con {r}? No, siamo rivali', 'Uff, io e {r} stiamo in squadre opposte'],
-      po: ['Uff, nella {area} {apl} sono dispari', 'Quanti {pl} nella {area}? Dispari, uff', 'La {area} ha {pl} in numero dispari, uff'],
-      pe: ['Uff, la {area} ha un numero pari di {pl}', '{apl} nella {area}? Pari, e ora dormo', 'Conto… {apl} nella {area} sono pari']
+      po: ['Uff, nella {area} {apl} sono dispari', 'Ho sorvolato la {area}, {apl} sono dispari', '{apl} della {area}? Sono dispari, uff'],
+      pe: ['Uff, nella {area} {apl} sono pari', 'Ho sorvolato la {area}, {apl} sono pari', '{apl} della {area}? Sono pari, uff']
     }
   },
   snowman: {
@@ -243,8 +243,8 @@ const VOICES = {
       cN: ['Nella {area} ci sono {n} {pl}, mi sciolgo!', 'Che valanga, nella {area} ci sono {n} {pl}', 'Brrr, la {area} ha {n} {pl}, copritemi!'],
       rs: ['Stessa nevicata, io e {r} siamo alleati', 'Io e {r}? Stessa squadra, stessa neve', 'Brrr, io e {r} stiamo dalla stessa parte'],
       rd: ['Tra me e {r} si gela, siamo rivali', 'Io e {r} siamo rivali, come neve e phon', 'Brrr, io e {r} stiamo in squadre opposte'],
-      po: ['Nella {area} {apl} sono dispari, che freddo', 'Conto {apl} nella {area}, brrr, sono dispari', 'La {area} ha un numero dispari di {pl}, brrr'],
-      pe: ['Ho contato {apl} nella {area}, sono pari, brrr', 'Quanti {pl} nella {area}? Un numero pari, brrr', 'Tremo ma conto, nella {area} {apl} sono pari']
+      po: ['Brrr, nella {area} {apl} sono dispari', 'Ho i brividi, {apl} della {area} sono dispari', '{apl} della {area} sono dispari, che gelo'],
+      pe: ['Brrr, nella {area} {apl} sono pari', 'Ho i brividi, {apl} della {area} sono pari', '{apl} della {area} sono pari, che gelo']
     }
   },
   ginger: {
@@ -266,8 +266,8 @@ const VOICES = {
       cN: ['Nella {area} ci sono {n} {pl}, altro che forno', 'La {area} è bruciata, ha {n} {pl}', 'Che indigestione, {n} {pl} nella {area}'],
       rs: ['Stesso impasto, io e {r} siamo alleati', 'Io e {r} siamo alleati, come pane e burro', 'Che dolce, io e {r} stiamo in squadra insieme'],
       rd: ['Io e {r} siamo rivali, come biscotto e tè', 'Con {r} non divido la teglia, siamo rivali', 'Biscotto amaro, io e {r} siamo rivali'],
-      po: ['Conto {apl} nella {area}, sono dispari, ahi', 'La {area} ha un numero dispari di {pl}, ahi', '{apl} nella {area}? Dispari, che ansia'],
-      pe: ['{apl} nella {area}? Sono pari, che sollievo', 'Per la glassa, nella {area} {apl} sono pari', 'La {area}? Ha un numero pari di {pl}, giuro']
+      po: ['Ahi, nella {area} {apl} sono dispari', 'Seguo le briciole, {apl} in {area} sono dispari', '{apl} della {area} sono dispari, che ansia'],
+      pe: ['Ahi, nella {area} {apl} sono pari', 'Seguo le briciole, {apl} in {area} sono pari', '{apl} della {area} sono pari, che ansia']
     }
   },
   tree: {
@@ -289,8 +289,8 @@ const VOICES = {
       cN: ['Mmm… nella {area} ci sono {n} {pl}', 'La {area}… che ombra… ha {n} {pl}', 'Siediti, germoglio… {n} {pl} nella {area}'],
       rs: ['Radici intrecciate… io e {r} siamo alleati', 'Io e {r}… stessa linfa… stessa squadra', 'Mmm… io e {r} stiamo dalla stessa parte', 'Mmm… sì… io e {r} siamo alleati'],
       rd: ['Venti contrari… io e {r} siamo rivali', 'Mmm… io e {r} stiamo in squadre opposte', 'Io e {r}… che vuoi farci… siamo rivali'],
-      po: ['Mmm… nella {area} {apl} sono dispari', 'La {area}… ha un numero dispari di {pl}', '{apl} nella {area}… mmm… sono dispari'],
-      pe: ['Mmm… la {area} ha un numero pari di {pl}', 'Nella {area}… {apl}… sono pari', '{apl} nella {area}? Mmm… sono pari']
+      po: ['Mmm… nella {area}… {apl} sono dispari', 'Il vento dice che nella {area} {apl} sono dispari', '{apl} della {area}… mmm… sono dispari'],
+      pe: ['Mmm… nella {area}… {apl} sono pari', 'Il vento dice che nella {area} {apl} sono pari', '{apl} della {area}… mmm… sono pari']
     }
   },
   polar: {
@@ -312,8 +312,8 @@ const VOICES = {
       cN: ['Nella {area} ci sono {n} {pl}, addio pesce', 'Amico, la {area} ha {n} {pl}, che roba', 'Ehi, ne ho visti {n} nella {area}, di {pl}'],
       rs: ['Stesso iceberg, io e {r} siamo alleati', 'Io e {r} siamo alleati, pesce in comune', 'Amico, io e {r} stiamo dalla stessa parte'],
       rd: ['Io e {r} siamo rivali, amico, capita', 'Io a pesca con {r}? No, siamo rivali', 'Amico, io e {r} stiamo in squadre opposte'],
-      po: ['Amico, nella {area} {apl} sono dispari', 'La {area} ha un numero dispari di {pl}, ronf', '{apl} nella {area}? Dispari, che fame'],
-      pe: ['Amico, la {area} ha un numero pari di {pl}', '{apl} nella {area}? Sono pari, amico', 'Facile, nella {area} {apl} sono pari, ronf']
+      po: ['Amico, nella {area} {apl} sono dispari', 'Ho fatto un giretto, {apl} in {area} sono dispari', '{apl} della {area}? Sono dispari, amico'],
+      pe: ['Amico, nella {area} {apl} sono pari', 'Ho fatto un giretto, {apl} in {area} sono pari', '{apl} della {area}? Sono pari, amico']
     }
   },
   owl: {
@@ -335,8 +335,8 @@ const VOICES = {
       cN: ['Nella {area} ne ho contati {n}, di {pl}', 'La {area}? Bocciata, ci sono {n} {pl}', 'Santa pazienza, {n} {pl} nella {area}'],
       rs: ['Elementare, io e {r} siamo alleati', 'Io e {r}? Stessa squadra, è agli atti', 'Io e {r} stiamo dalla stessa parte, uh-uh', 'Stesso banco, io e {r} siamo alleati'],
       rd: ['Io in squadra con {r}? Mai, siamo rivali', 'Scuole opposte, io e {r} siamo rivali', 'Io e {r} siamo in squadre opposte, sa?', 'Ahimè, uh-uh, io e {r} siamo rivali'],
-      po: ['Conti {apl} nella {area}, sono dispari', '{apl} nella {area}? Numero dispari, uh-uh', 'La {area} ha un numero dispari di {pl}, uh-uh'],
-      pe: ['Conti pure, nella {area} {apl} sono pari', 'Quanti {pl} nella {area}? Un numero pari', 'La {area} ha un numero pari di {pl}, uh-uh']
+      po: ['Uh-uh, nella {area} {apl} sono dispari', 'Dai miei appunti, {apl} in {area} sono dispari', 'Ne deduco che {apl} della {area} sono dispari'],
+      pe: ['Uh-uh, nella {area} {apl} sono pari', 'Dai miei appunti, {apl} in {area} sono pari', 'Ne deduco che {apl} della {area} sono pari']
     }
   },
   teddy: {
@@ -358,8 +358,8 @@ const VOICES = {
       cN: ['Nella {area} ci sono {n} {pl}, aiutino!', 'Uffa, la {area} ha {n} {pl}, non vale!', 'Conto col ditino, {n} {pl} nella {area}'],
       rs: ['Io e {r} siamo alleati, merenda insieme!', 'Amici amicissimi, io e {r} siamo alleati', 'Io e {r}? Stessa squadra, evviva!'],
       rd: ['Io e {r} siamo rivali, niente merenda', 'Uffa, io e {r} stiamo in squadre opposte', 'Io con {r}? No no no, siamo rivali'],
-      po: ['Conto {apl} nella {area}, dispari, uffa!', 'Uffa, nella {area} {apl} sono dispari', '{apl} nella {area}? Dispari, giurin!'],
-      pe: ['Col ditino, nella {area} {apl} sono pari', '{apl} nella {area}? Sono pari, giurin!', 'So contare, nella {area} {apl} sono pari']
+      po: ['Giurin, nella {area} {apl} sono dispari', 'Col ditino ho contato, {apl} in {area} sono dispari', '{apl} della {area} sono dispari, uffa!'],
+      pe: ['Giurin, nella {area} {apl} sono pari', 'Col ditino ho contato, {apl} in {area} sono pari', '{apl} della {area} sono pari, uffa!']
     }
   },
   fox: {
@@ -381,8 +381,8 @@ const VOICES = {
       cN: ['Psst, nella {area} ci sono {n} {pl}', 'Soffiata gratis, {n} {pl} nella {area}', 'Tesoro, la {area} ha {n} {pl}, che mercato'],
       rs: ['Io e {r} facciamo squadra, patto di zampa', 'Psst, io e {r} stiamo dalla stessa parte', 'Tesoro, io e {r} facciamo squadra'],
       rd: ['Io e {r} siamo rivali, niente sconti', 'Affari con {r}? Mai, siamo rivali', 'Psst, io e {r} stiamo in squadre opposte'],
-      po: ['Psst, nella {area} {apl} sono dispari', '{apl} nella {area}? Dispari, tesoro', 'Psst, la {area} ha {pl} in numero dispari'],
-      pe: ['Psst, la {area} ha un numero pari di {pl}', '{apl} nella {area}? Pari, tesoro', 'Nella {area} {apl} sono pari, è gratis']
+      po: ['Psst, nella {area} {apl} sono dispari', 'Ho origliato, {apl} in {area} sono dispari', '{apl} della {area}? Sono dispari, tesoro'],
+      pe: ['Psst, nella {area} {apl} sono pari', 'Ho origliato, {apl} in {area} sono pari', '{apl} della {area}? Sono pari, tesoro']
     }
   }
 };
@@ -394,13 +394,13 @@ const EXTRA = {
   duoSame: ['{x} e {y} sono in squadra insieme', '{x} fa squadra con {y}', '{x} e {y} stanno dalla stessa parte'],
   duoOne: ['{x} e {y} sono rivali', 'ruba {x} o {y}, ma non tutt’e due', '{x} e {y} stanno in squadre opposte'],
   duoAny: ['ruba {x} o {y}, o tutt’e due', '{x} e {y} in due fanno almeno un {sg}', 'a rubare è {x}, {y} o la coppia intera'],
-  cmpMore: ['la {a} ha più {pl} della {b}', 'nella {a} ci sono più {pl} che nella {b}', 'la {a} batte la {b} per numero di {pl}'],
-  cmpEq: ['{a} e {b} hanno lo stesso numero di {pl}', 'quanto a {pl}, la {a} vale la {b}', 'la {a} non ha né più né meno {pl} della {b}'],
+  cmpMore: ['ci sono più {pl} nella {a} che nella {b}', 'nella {a} si nascondono più {pl} che nella {b}', 'la {b} ha meno {pl} della {a}'],
+  cmpEq: ['la {a} e la {b} hanno lo stesso numero di {pl}', 'di {pl} la {a} ne ha quanti la {b}', 'la {a} non ha né più né meno {pl} della {b}'],
   on0: ['{x} ha solo vicini per bene', '{x} non ha {pl} tra i vicini', '{x} non ha nemmeno un vicino {sg}'],
   on1: ['{x} ha un solo vicino {sg}', '{x} ha un solo {sg} tra i vicini', '{x} ha vicini per bene, tranne un {sg}'],
   onN: ['{x} ha {n} {pl} tra i vicini', '{x} si ritrova {n} vicini {pl}', '{x} deve sopportare {n} vicini {pl}'],
-  nbOdd: ['{x} ha un numero dispari di vicini {pl}', '{x} ha vicini {pl} in numero dispari', '{x} conta un numero dispari di {pl} tra i vicini', 'sono dispari i vicini {pl} che ha {x}'],
-  nbEven: ['{x} ha un numero pari di vicini {pl}', '{x} ha vicini {pl} in numero pari', '{x} conta un numero pari di {pl} tra i vicini', 'sono pari i vicini {pl} che ha {x}'],
+  nbOdd: ['{x} ha un numero dispari di vicini {pl}', '{x} ha vicini {pl} in numero dispari', 'di vicini {pl}, {x} ne ha un numero dispari'],
+  nbEven: ['{x} ha un numero pari di vicini {pl}', '{x} ha vicini {pl} in numero pari', 'di vicini {pl}, {x} ne ha un numero pari'],
   ang0: ['ai quattro angoli non c’è nessun {sg}', 'gli angoli sono puliti, nessun {sg}', 'nessun {sg} sta negli angoli'],
   ang1: ['ai quattro angoli c’è un solo {sg}', 'gli angoli nascondono un solo {sg}', 'c’è un solo {sg} negli angoli'],
   angN: ['ai quattro angoli ci sono {n} {pl}', 'gli angoli nascondono {n} {pl}', 'ci sono {n} {pl} negli angoli'],
