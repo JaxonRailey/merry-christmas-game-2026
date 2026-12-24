@@ -536,15 +536,19 @@ if (typeof document !== 'undefined') {
   /* il personaggio (non la carta) fa "no" */
   const shakeWho = (b, delay) => FX.play(b.querySelector('.avatar svg'), [0, -9, 9, -6, 4, 0].map(v => ({ transform: 'translateX(' + v + '%) rotate(' + v + 'deg)' })), { duration: 480, delay: delay });
 
+  const allDecided = () => S.marks.every(m => m !== 0);
+  /* un suono per lo stato della casella (onesto, infiltrato, dubbio), uguale per tutti i personaggi */
+  const cardSound = i => SFX.play(CLASSES[S.marks[i]], S.marks.filter(m => m !== 0).length - 1);
+
   function onCell(i, e) {
     toggleSheet(false);
     if (S.over) return;
     if (S.locked[i]) {
       shakeWho($('grid').children[i], 0);
-      SFX.play('v_' + S.level.cells[i].id, S.marks[i]); setMessage('Questa casella è stata svelata dall’aiuto, quindi purtroppo non si può più cambiare.', 'info'); return; }
+      cardSound(i); setMessage('Questa casella è stata svelata dall’aiuto, quindi purtroppo non si può più cambiare.', 'info'); return; }
     S.marks[i] = (S.marks[i] + 1) % 3;          // neutro → onesto → infiltrato → neutro
     buzz(12);
-    SFX.play('v_' + S.level.cells[i].id, S.marks[i]);      // solo il verso del personaggio, con l'umore del nuovo stato
+    if (!allDecided()) cardSound(i);             // se la griglia è completa si sente solo l'esito
     paintCell(i);
     juice(i, S.marks[i], e);
     react(i);
@@ -567,7 +571,7 @@ if (typeof document !== 'undefined') {
   }
 
   /* appena tutte le caselle sono decise: se è giusto si prosegue, altrimenti si dice quante sono sbagliate */
-  function autoCheck() { if (!S.over && S.marks.every(m => m !== 0)) check(); }
+  function autoCheck() { if (!S.over && allDecided()) check(); }
 
   const correctMark = i => S.level.sol[i] ? 2 : 1;
 
@@ -582,7 +586,7 @@ if (typeof document !== 'undefined') {
     flying = S.run;
     S.marks[i] = correctMark(i);
     S.locked[i] = true;
-    SFX.play('hint');
+    if (!allDecided()) SFX.play('hint');         // se l'aiuto completa la griglia si sente solo l'esito
     // la stella cometa vola dal titolo alla casella e la svela
     const run = S.run, [tx, ty] = FX.center(document.querySelector('.nav-title')), [bx, by] = FX.center($('grid').children[i]);
     FX.comet([tx, ty], [bx, by], .75, () => { if (S.run === run) { flying = -1; reveal(i); } });
@@ -651,9 +655,9 @@ if (typeof document !== 'undefined') {
         { transform: 'translateY(-110vh) rotate(' + (i % 2 ? 14 : -14) + 'deg)' }
       ], { duration: 560, delay: i * 35, fill: 'forwards' }));
     });
-    later(3100, () => {                                      // l'iride si chiude sul volto di Babbo, poi si riapre su casa sua
-      const [x, y] = santaAt();
-      FX.iris(screens.game, x, y).then(() => { if (S.run === run) playScene(); else FX.irisOff(screens.game); });
+    later(3100, () => {                                      // il gioco sfuma, poi sfuma dentro la scena
+      FX.over(FX.play(screens.game, [{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }))
+        .then(() => { if (S.run === run) playScene(); else FX.irisOff(screens.game); });
     });
   }
 
@@ -668,7 +672,8 @@ if (typeof document !== 'undefined') {
       sceneReady = null;
       screens.scene.classList.remove('scene-out');
       show('scene');
-      setTimeout(() => FX.irisOff(screens.game), 200);
+      FX.play(screens.scene, [{ opacity: 0 }, { opacity: 1 }], { duration: 1400, easing: 'ease-in-out' });
+      setTimeout(() => FX.irisOff(screens.game), 200);      // toglie la dissolvenza dal gioco, ormai nascosto
       const { cues, end } = SantaScene.info;
       SFX.scene(cues, end);
       SantaScene.play(() => { screens.scene.classList.add('scene-out'); document.body.classList.add('night'); }, showEnd);

@@ -33,6 +33,15 @@
   display: block;
 }
 
+/* bordi appena scuriti: l'occhio resta al centro della scena */
+#screen-scene::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, rgba(14, 22, 62, 0) 45%, rgba(14, 22, 62, .34) 100%);
+}
+
 /* casa e albero negli auguri: finestre, lucine e fumo */
 .win {
   animation: flick 3.4s ease-in-out infinite;

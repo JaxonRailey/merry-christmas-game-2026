@@ -337,21 +337,21 @@ const VOICES = {
    easy: indica quante caselle sono sbagliate ({n}); medium: senza numero, in base a quante sono; hard: sempre la stessa. */
 const ERRORS = {
   easy: {
-    one: 'Quasi! C’è ancora 1 casella sbagliata: ricontrolla bene gli indizi e riprova!',
-    many: 'Ops! Ci sono {n} caselle sbagliate: ricontrolla bene gli indizi e riprova!'
+    one: 'Quasi! C’è ancora 1 casella sbagliata... ricontrolla bene gli indizi e riprova!',
+    many: 'Ops! Ci sono {n} caselle sbagliate... ricontrolla bene gli indizi e riprova!'
   },
   medium: {
-    few: 'C’è ancora qualcosa che non torna: ricontrolla bene gli indizi e riprova!',
-    some: 'Ops! Parecchie cose non tornano: rileggi con calma le deposizioni e riprova!',
-    many: 'Ops! Qui c’è molto da rivedere: ricomincia dagli indizi più semplici e riprova!'
+    few: 'C’è ancora qualcosa che non torna... ricontrolla bene gli indizi e riprova!',
+    some: 'Ops! Parecchie cose non tornano... rileggi con calma le deposizioni e riprova!',
+    many: 'Ops! Qui c’è molto da rivedere... ricomincia dagli indizi più semplici e riprova!'
   },
-  hard: 'Ops! Qualcosa non torna: ricontrolla bene gli indizi e riprova!'
+  hard: 'Ops! Qualcosa non torna... ricontrolla bene gli indizi e riprova!'
 };
 
 /* auguri nella schermata finale */
 const END_MESSAGE = [
-  'Hai salvato il Natale: la slitta può finalmente partire, colma di regali per tutti.',
+  'Hai salvato il Natale... la slitta può finalmente partire, con i regali per tutti',
   'Hai ascoltato ogni testimone, smascherato ogni bugia e rimesso ogni cosa al suo posto. Le soluzioni arrivano a chi non si arrende.',
-  'Ricordalo quando le cose si complicano: sei capace di molto più di quanto pensi, e ogni passo, anche piccolo, ti porta lontano.',
-  'Che questo Natale ti riempia il cuore di calore e gioia, e ti dia la forza di credere nei tuoi sogni.'
+  'Ricordalo quando le cose si complicano... sei capace di molto più di quanto pensi, e ogni passo, anche piccolo, ti porta lontano.',
+  'Abbi la forza di credere sempre in te e nei tuoi sogni!'
 ];

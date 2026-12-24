@@ -16,12 +16,25 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - In orizzontale la home ha due colonne.
 - Lo sfondo ha cielo, colline e abeti (`.sky` e `.hills` in `index.html`).
 - La scena finale è un livello a scorrimento, rifatto da zero su canvas.
-- La scena dura 20 s.
-- Babbo esce di casa, corre, salta, scivola sul ghiaccio e raccoglie cinque regali.
-- L'ultimo salto parte da una rampa e va al rallentatore.
-- Babbo prende ogni regalo in mano e lo lancia sopra il cappello, dentro il sacco.
-- Babbo atterra sulla slitta, ride e parte.
-- Dall'atterraggio in poi la slitta sullo schermo non arretra mai. Richiesta dell'utente.
+- La scena dura circa 27 s.
+- L'utente ha provato uno stile hip hop e lo ha scartato. Non riproporlo.
+- L'utente vuole pochi elementi lungo la strada. Niente bastoncini, festoni e steccati. Richiesta dell'utente.
+- Il sacco resta sempre visibile sulla slitta.
+- Il filo del sacco si vede solo quando Babbo cammina o corre.
+- L'utente vuole i personaggi ben distanziati. Le posizioni sono in `FANS` in `scene.js`.
+- Babbo esce di casa, corre fino alla slitta e raccoglie cinque regali.
+- Gli ostacoli sono neve alta, un ruscello, la lastra di ghiaccio e una collina.
+- L'utente non vuole un'animazione stile Super Mario: niente regali che galleggiano, contatori, salti per prendere. Richiesta dell'utente.
+- Niente salto finale sulla slitta. Babbo sale dal lato lontano della slitta e si siede. Richiesta dell'utente.
+- L'elfo e la renna porgono un regalo. Il pupazzo lo tiene sul rametto. L'orso lo fa scivolare sul ghiaccio. Il gufo lo lascia cadere.
+- La scena deve sembrare di un videogioco premium, nello stile del gioco. Richiesta dell'utente.
+- Nella scena tutti gli abitanti hanno il corpo intero. Testa da `#ch-*`, corpo da `bodyArt` in `scene.js`.
+- Due lampioni, villaggio lontano, aurora e pochi cespugli fanno l'ambientazione.
+- La telecamera si stringe sulle prese e si allarga in collina.
+- La vignetta della scena è in `scene.css`.
+- Babbo si china, prende il regalo, lo porta alla spalla e lo lancia nel sacco.
+- I piedi si piantano nel terreno e non scivolano. Il braccio si muove opposto alla gamba.
+- Da quando Babbo si siede, la slitta sullo schermo non arretra mai. Richiesta dell'utente.
 - La slitta corre a destra, sale ed esce dallo schermo.
 - Poi la slitta rientra da destra, più piccola, e va verso la luna. Richiesta dell'utente.
 - La salita verso la luna è dolce. La luna è bassa e la slitta rientra poco più sotto. Richiesta dell'utente.
@@ -29,8 +42,8 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Un luccichio sulla luna chiude la scena.
 - L'utente ha bocciato ribaltamento e giri nel cielo.
 - Il cielo passa dal giorno al tramonto alla notte.
-- Tutti i nove abitanti sono già lungo la strada, a distanza uguale dalla casa alla slitta, e fanno il tifo quando Babbo è vicino.
-- Cinque contatori in alto si accendono a ogni regalo.
+- Lungo la strada ci sono tutti i nove abitanti, in posizioni diverse. Richiesta dell'utente.
+- Il pan di zenzero corre davanti alla strada. La volpe sbuca da un cumulo. L'orso pesca. Il gufo sta su un palo.
 - Chi ha attivato la riduzione dei movimenti salta la scena.
 - Con la riduzione dei movimenti attiva, un avviso (`#motion-note`) spiega come toglierla. Richiesta dell'utente.
 - L'avviso si apre da solo solo la prima volta (`liar-motion-seen` in `localStorage`). Un tocco lo chiude.
@@ -41,7 +54,7 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Tra home, gioco e auguri passa una nevicata: si infittisce, vela lo schermo e poi si dirada.
 - L'ingresso nel gioco è calmo: passaggio lento e carte già al loro posto.
 - Con una nuova partita le carte tornano a Babbo e si ridistribuiscono senza rimbalzi.
-- Il percorso di Babbo è sgombro: non ci sono catasta, muretto e albero.
+- Sul percorso di Babbo non ci sono catasta, muretto e albero da scavalcare.
 - Nella home una scintilla scrive il titolo.
 - Gli abitanti partono tutti sotto la neve e spuntano uno alla volta. `--n` in `index.html` è il turno.
 - Una volta spuntati, gli abitanti restano fermi al loro posto. Fanno solo le mosse a riposo delle carte (`Cast.act`).
@@ -56,8 +69,9 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Due tocchi rapidi sul titolo svelano e bloccano un infiltrato non ancora segnato.
 - Tre secondi di pressione sul titolo risolvono tutta la griglia e avviano la vittoria.
 - L'errore scuote tutti i personaggi allo stesso modo, così non svela quali sono sbagliati.
-- La vittoria ha fuochi di stelle, un lampo di luce sulle carte e un'iride che si chiude su Babbo.
-- L'iride si riapre sulla porta di casa nella scena.
+- La vittoria ha fuochi di stelle e un lampo di luce sulle carte.
+- Poi il gioco sfuma (1,1 s) e la scena appare in dissolvenza (1,4 s). Niente iride.
+- L'utente vuole un fade semplice tra gioco e scena. Ha scartato l'iride e l'uscita di Babbo Natale. Richiesta dell'utente.
 - L'utente ha bocciato il filo di lucine sotto la barra di gioco.
 - L'avatar della renna (`#ch-reindeer`) resta frontale.
 - La casa è una baita di tronchi con tetto innevato (`#house` in `index.html`).
@@ -102,16 +116,19 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Misure provate: 320x568, 360x560, 360x640, 375x667, 390x664, 412x780, 667x375, 844x390, 800x600, 768x1024, 1280x800.
 - Nelle deposizioni i nomi lunghi sono accorciati: "il pupazzo", "l'omino di zenzero", "la volpe".
 - Il gioco ha suoni a tema natalizio: sonagli, carillon, glockenspiel, celesta, arpa, contrabbasso, archi, legno, neve e voce di Babbo.
-- Al tocco di una casella si sente solo il verso del personaggio, anche se è bloccata.
-- Il verso cambia con lo stato: naturale per dubbio, acuto e doppio per onesto, grave e cupo per infiltrato.
+- Al tocco di una casella si sente uno di tre suoni, uguali per tutti: onesto, infiltrato o dubbio. Vale anche se è bloccata.
+- I suoni onesto e infiltrato salgono di nota a ogni casella decisa.
+- Se la griglia è completa si sente solo l'esito (vittoria o "oh-oh"). Richiesta dell'utente.
+- L'esito spegne il suono della casella precedente e dell'aiuto. Se l'aiuto completa la griglia, il suo suono non parte. Richiesta dell'utente.
+- I versi dei personaggi si sentono solo nella home.
 - Ci sono suoni per griglia nuova, aiuto, errore ("oh-oh").
 - L'utente approva la canzone finale: non cambiare note e tempo.
 - La vittoria suona "Joy to the World" (3 s).
-- La scena suona "Jingle Bells" al carillon con arpa, contrabbasso e archi.
-- La scena ha anche passi, salti, prese, "Ho ho ho" e sonagli.
+- La scena suona "Jingle Bells" al carillon con un basso leggero.
+- L'utente vuole un audio semplice nella scena: non aggiungere strati. Richiesta dell'utente.
+- La scena ha anche passi, una nota per ogni regalo, "Ho ho ho" e sonagli radi.
 - La musica della scena si abbassa quando Babbo parla e quando la slitta parte.
 - I sonagli seguono la slitta: vanno a destra e si allontanano.
-- Il suono della presa sale di nota a ogni regalo.
 - La view finale suona "We Wish You a Merry Christmas" (7 s).
 - Le melodie sono di pubblico dominio.
 - I suoni sono calcolati dal codice. Non ci sono file audio.
@@ -144,9 +161,11 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - `fitText` misura con `offsetHeight`, che non risente delle animazioni.
 - `assets/scene.js`: motore della scena finale. Espone `SantaScene.prepare`, `play`, `stop`, `plan` e `still`.
 - `step()` simula a passo fisso di 1/120 s. `draw()` disegna soltanto.
-- Il livello è descritto da `ICE`, `HILL`, `JUMPS`, `GIFTS` e `FANS` in `scene.js`.
+- Il percorso è descritto da `DEEP`, `CREEK`, `ICE`, `HILL`, `LEAP`, `GIFTS` e `FANS` in `scene.js`.
+- I modi di Babbo sono `door`, `run`, `leap`, `board` e `seat`.
+- `gait` pianta i piedi nel mondo. `pose` calcola le mani. `collect` muove i regali.
 - `farAt` e `farSled` in `scene.js` disegnano il volo verso la luna. I tempi sono `T_OUT`, `T_BACK`, `T_MOON` e `T_END`.
-- `camera` in `scene.js` lega l'inquadratura alla slitta (`FRAME`, `cam.keep`). `GRAB`, `TOSS` e `HOLD` regolano le prese.
+- `camera` in `scene.js` lega l'inquadratura alla slitta (`FRAME`, `cam.keep`). `CARRY`, `TOSS` e `DROP` regolano le prese.
 - "Jingle Bells" finisce quando la slitta esce (`away`). Poi restano solo i sonagli, sempre più lontani.
 - La casualità ha un seme fisso. La scena è sempre uguale.
 - Un giro a vuoto (`plan`) calcola durata e suoni prima dell'avvio.
@@ -176,5 +195,6 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 ## Prossimi compiti
 
 - Ascoltare i suoni su un dispositivo reale e regolare volumi e timbri.
-- Provare la nuova grafica e la fluidità della scena su un telefono reale, anche con Safari.
+- Far guardare all'utente la nuova corsa e raccogliere le correzioni.
+- Provare la grafica e la fluidità della scena su un telefono reale, anche con Safari.
 - Far rileggere le frasi all'utente e correggere quelle che non convincono.
