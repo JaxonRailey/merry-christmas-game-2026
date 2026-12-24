@@ -26,28 +26,38 @@
 
         input {
             margin-bottom: 20px;
-            padding: 10px 40px 10px 10px;
+            padding: 10px 20px;
             border: 1px solid #dedede;
             border-radius: 30px;
             text-align: center;
             outline: none;
         }
 
-        button {
-            position: relative;
-            top: 1px;
-            right: 38px;
-            height: 30px;
-            width: 30px;
-            border-radius: 100%;
-            border: 1px solid #ddd;
-            cursor: pointer;
-        }
-
         a {
             display: block;
             line-height: 20px;
             text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: default;
+            opacity: .5;
         }
 
     </style>
@@ -55,28 +65,75 @@
 <body>
     <main>
         <input type="text" placeholder="Inserisci il nome">
-        <button>✓</button>
         <a target="_blank">&nbsp;</a>
+        <div class="actions">
+            <button type="button" id="copy-message" disabled>Copia messaggio</button>
+            <button type="button" id="copy-link" disabled>Copia link</button>
+        </div>
     </main>
     <script>
 
-        let name    = null;
-        let encoded = null;
-        let fullurl = null;
-        let baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/')) + '/';
+        /* il testo da inviare: <URL> diventa il link */
+        const MESSAGE = `🚨 Quest'anno il Natale è a rischio... dal villaggio di Babbo Natale sono spariti i regali!
 
-        document.querySelector('[type="text"]').addEventListener('keyup', () => {
-            name    = document.querySelector('[type="text"]').value;
-            encoded = window.btoa(name);
-            fullurl = baseUrl + '?u=' + encoded;
-            document.querySelector('a').innerHTML = fullurl;
-            document.querySelector('a').href      = fullurl;
+I sospettati sono nove e qualcuno di loro mente spudoratamente.
+
+Come ogni anno, al posto del solito messaggio ho preparato un gioco, per regalarti qualche minuto di spensieratezza.
+
+Interroga gli abitanti, smaschera chi mente, recupera i regali e salva il Natale!
+
+Il caso lo lascio a te... per il resto, ti auguro di avere tempo... quello che manca sempre.
+Tempo per una chiacchierata senza guardare l'orologio.
+Tempo da dedicare a chi durante l'anno si è accontentato dei ritagli.
+E tempo anche per non fare niente, senza sentirsi in colpa.
+
+I regali del villaggio si possono recuperare, i momenti persi no.
+
+Non dare per scontati le persone che ami, la salute e nemmeno te stesso.
+
+Buon Natale 🎄✨
+
+<URL>
+
+P. S. Vuoi giocare alle edizioni precedenti? Cambia l'anno nel link (dal 2022 al 2025)`;
+
+        const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/')) + '/';
+        const input   = document.querySelector('input');
+        const link    = document.querySelector('a');
+        const buttons = document.querySelectorAll('button');
+        let fullurl   = '';
+
+        input.addEventListener('input', () => {
+            const name  = input.value.trim();
+            // byte UTF-8, come li legge il gioco: così accenti ed emoji restano giusti
+            const bytes = new TextEncoder().encode(name);
+            fullurl = name ? baseUrl + '?u=' + window.btoa(String.fromCharCode(...bytes)) : '';
+
+            link.textContent = fullurl || '\u00a0';
+            if (fullurl) link.href = fullurl;
+            else link.removeAttribute('href');
+            buttons.forEach(button => button.disabled = !fullurl);
         });
 
-        document.querySelector('button').addEventListener('click', () => {
-            navigator.clipboard.writeText(fullurl);
-            alert('Copiato negli appunti ' + name);
-        });
+        function bindCopy(id, text) {
+            const button = document.getElementById(id);
+            const label  = button.textContent;
+            let timer;
+
+            button.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(text());
+                    button.textContent = 'Copiato!';
+                } catch (e) {
+                    button.textContent = 'Copia non riuscita';
+                }
+                clearTimeout(timer);
+                timer = setTimeout(() => button.textContent = label, 2000);
+            });
+        }
+
+        bindCopy('copy-message', () => MESSAGE.replace('<URL>', () => fullurl));
+        bindCopy('copy-link',    () => fullurl);
     </script>
 </body>
 </html>

@@ -172,6 +172,11 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 
 ## Pubblicazione
 
+- `generate.html` crea il link con il nome. Il nome è codificato in base64 di byte UTF-8.
+- "Copia messaggio" copia il testo di auguri con il link al posto di `<URL>`. Il testo è in `MESSAGE`.
+- "Copia link" copia solo il link.
+- Il link usa l'indirizzo della pagina. Per inviarlo, apri `generate.html` dal sito pubblicato.
+
 - Il gioco va su https://merry-christmas-game-2026.netlify.app/.
 - L'anteprima del link usa i tag Open Graph in `index.html` e l'immagine `assets/og.jpg` (1200x630).
 - L'immagine è definitiva. Scelta dell'utente. Non proporre alternative.
