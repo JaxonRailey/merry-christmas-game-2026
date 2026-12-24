@@ -14,7 +14,8 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - La neve davanti è quasi piana: tutti i visi si vedono fino al mento.
 - Le occhiate degli abitanti nella home usano `--ex` (`home.css`).
 - In orizzontale la home ha due colonne.
-- Lo sfondo ha cielo, colline e abeti (`.sky` e `.hills` in `index.html`).
+- Di giorno lo sfondo ha solo cielo e neve (`.sky` in `index.html`). Richiesta dell'utente.
+- Colline e abeti (`.hills`) compaiono solo di notte, sotto la casa degli auguri.
 - La scena finale è un livello a scorrimento, rifatto da zero su canvas.
 - La scena dura circa 27 s.
 - L'utente ha provato uno stile hip hop e lo ha scartato. Non riproporlo.
@@ -34,6 +35,7 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - La vignetta della scena è in `scene.css`.
 - Babbo si china, prende il regalo, lo porta alla spalla e lo lancia nel sacco.
 - I piedi si piantano nel terreno e non scivolano. Il braccio si muove opposto alla gamba.
+- Quando Babbo saluta dalla slitta il gomito va in basso, verso l'esterno (`elbow` in `scene.js`).
 - Da quando Babbo si siede, la slitta sullo schermo non arretra mai. Richiesta dell'utente.
 - La slitta corre a destra, sale ed esce dallo schermo.
 - Poi la slitta rientra da destra, più piccola, e va verso la luna. Richiesta dell'utente.
@@ -92,15 +94,42 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Gufo: professore, dà del Lei.
 - Orsacchiotto: parla come un bimbo.
 - Volpe: sussurra e fa affari.
-- `VOICES` in `phrases.js`: lessico e da due a quattro modelli per ogni tipo di indizio.
+- `VOICES` in `phrases.js`: lessico e almeno tre modelli per ogni tipo di indizio.
+- Le frasi devono sembrare parlate, non formule da schema. Richiesta dell'utente.
+- Le varianti cambiano struttura, non solo intercalare. Richiesta dell'utente.
+- Ogni frase ha un solo significato possibile. Nessuna frase fa sospettare chi la dice. Richiesta dell'utente.
 - Lessico: infiltrato, intruso, ladro, birbone, furfante, malfattore, cattivone, imbroglione.
 - Le regole spiegano che questi nomi indicano tutti un infiltrato.
-- Segnaposto nei modelli: `{r}`, `{bad}`, `{good}`, `{sg}`, `{pl}`, `{apl}`, `{n}`, `{area}`.
+- Segnaposto in `VOICES`: `{r}`, `{R}`, `{bad}`, `{good}`, `{sg}`, `{pl}`, `{apl}`, `{n}`, `{area}`.
+- Segnaposto in `EXTRA`: `{x}`, `{y}`, `{sg}`, `{pl}`, `{n}`, `{a}`, `{b}`.
+- I nomi contengono già l'articolo. Non vanno dopo "di", "a", "da", "in", "su".
+- Renna e volpe insieme sono due femminili. Per loro non usare "alleati": usa "facciamo squadra".
+- Non scrivere "per la renna i vicini…": si legge anche come "secondo la renna".
+- Le frasi di `EXTRA` iniziano in minuscolo e hanno un verbo all'indicativo. Così reggono dopo "Deduco che".
 - Il gioco sceglie a caso tra i modelli entro 7 caratteri (`CLUE_TOL`) da `CLUE_LEN` (44).
-- I modelli delle deposizioni, compilati, misurano in media 44 caratteri.
+- Le deposizioni compilate misurano in media 44,5 caratteri nel Facile, 46,5 nel Medio e 48,5 nel Difficile.
+- Nessuna deposizione supera i 60 caratteri (`CLUE_MAX`).
+- `extraClue` mette l'intercalare ogni volta che la frase resta entro `CLUE_MAX`. Scelta dell'utente.
+- L'intercalare manca nello 0,1% degli indizi complessi del Medio e nel 2,6% di quelli del Difficile.
+- Per i vicini pari e dispari (`nbPar`) il gioco sceglie tra tutte le frasi entro `CLUE_MAX`. Così variano di più. Scelta dell'utente.
+- Controllate 1000 griglie per livello: soluzione unica e nessun errore nei testi.
 - Nei testi dei personaggi niente due punti. Usa "!" o "…". Richiesta dell'utente.
+- Nel Facile ognuno parla di sé o di un altro. Niente righe, colonne o vicini. Richiesta dell'utente.
+- Nel Facile nessuno si accusa da sé, neanche in coppia. Richiesta dell'utente.
+- Il Facile usa solo `accuse` e `rel`, con le frasi `VOICES[...].easy`.
+- Le testimonianze a coppie sono escluse. Senza autoaccuse la soluzione non sarebbe unica. Scelta dell'utente.
+- Il Facile si risolve un indizio alla volta.
+- Il Medio richiede sempre supposizioni, mai una dentro l'altra (`grade` in `game.js`).
+- Il Medio usa in prevalenza `duo`, `cmp`, `otherNb` e `zone`. Le frasi sono in `EXTRA` e `PREFIX`. Scelta dell'utente.
+- Nessun indizio conta tra gli infiltrati tutto un gruppo che include chi parla (`confesses`).
+- Il Difficile richiede sempre supposizioni una dentro l'altra (`grade: 2`). Quasi sempre ne bastano due.
+- Il Difficile si regge sulla parità dei vicini di un altro (`nbPar`), più gli indizi del Medio.
+- Al massimo 2 frasi per griglia indicano una posizione (righe, colonne, angoli, croce). Richiesta dell'utente.
+- Al massimo 2 frasi dello stesso tipo per griglia (`MAX_SAME`), accuse di ripiego escluse.
 - `PHRASES`: tre frasi per stato nella barra. Il gioco non ripete l'ultima.
-- Le frasi della barra hanno al massimo 78 caratteri, in media 44.
+- Le frasi della barra possono avere al massimo 78 caratteri. La più lunga ne ha 56, la media è 46.
+- Le frasi della barra non confermano se la scelta è giusta.
+- Le frasi del gioco non hanno il punto finale. Richiesta dell'utente.
 - Ogni personaggio ha quattro mosse sue: onesto, infiltrato, dubbio e riposo.
 - La mossa parte sulla carta e nella barra in basso.
 - A riposo si muove una carta alla volta, a caso. Non dà indizi sulla soluzione.
@@ -111,10 +140,11 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Livelli 1-3: avatar sempre più piccolo. L'avatar resta visibile.
 - Livello 4: la griglia ha altezza minima e scorre. Serve per i telefoni in orizzontale.
 - Le deposizioni occupano fino a 5 righe su mobile e 3 su desktop.
+- A 320x568 due frasi del Facile possono andare su 6 righe. In quel caso i disegni si rimpiccioliscono (4% delle griglie).
 - La dimensione massima è 16px su mobile e 19px su desktop.
 - Avatar e nomi sono allineati in alto nella card.
-- Provato con 14-20 griglie per misura: nessun testo tagliato.
-- Misure provate: 320x568, 360x560, 360x640, 375x667, 390x664, 412x780, 667x375, 844x390, 800x600, 768x1024, 1280x800.
+- Frasi attuali provate a 320x568 (700 griglie) e 320x480 (322 griglie): nessun testo tagliato.
+- Misure provate solo con le frasi precedenti: 360x560, 360x640, 375x667, 390x664, 412x780, 667x375, 844x390, 800x600, 768x1024, 1280x800.
 - Nelle deposizioni i nomi lunghi sono accorciati: "il pupazzo", "l'omino di zenzero", "la volpe".
 - Il gioco ha suoni a tema natalizio: sonagli, carillon, glockenspiel, celesta, arpa, contrabbasso, archi, legno, neve e voce di Babbo.
 - Al tocco di una casella si sente uno di tre suoni, uguali per tutti: onesto, infiltrato o dubbio. Vale anche se è bloccata.
@@ -185,7 +215,7 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Con `?debug` i suoni riprodotti finiscono in `window.__sfx`.
 - Con `?debug`, `SFX.bounce(nome)` calcola un suono senza riprodurlo e restituisce i due canali.
 - Con `?debug`, `SFX.misses` elenca i campioni non pronti in tempo.
-- `assets/phrases.js`: testi. `VOICES` sono le deposizioni. `PHRASES` sono le frasi della barra. `END_MESSAGE` è un array di paragrafi.
+- `assets/phrases.js`: testi. `VOICES` sono le deposizioni. `EXTRA` e `PREFIX` sono gli indizi complessi. `PHRASES` sono le frasi della barra. `END_MESSAGE` è un array di paragrafi.
 - `assets/css/`: stili per schermata. La view finale è in `end.css`.
 - `assets/css/fonts.css`: dichiara i font locali.
 - `assets/fonts/`: font Figtree (testi) e Fredoka (titoli) in formato woff2, con le licenze.
@@ -198,4 +228,6 @@ Questo file è il file di stato del progetto. Sostituisce `PROJECT.md`.
 - Ascoltare i suoni su un dispositivo reale e regolare volumi e timbri.
 - Far guardare all'utente la nuova corsa e raccogliere le correzioni.
 - Provare la grafica e la fluidità della scena su un telefono reale, anche con Safari.
-- Far rileggere le frasi all'utente e correggere quelle che non convincono.
+- Far rileggere le nuove frasi all'utente e correggere quelle che non convincono.
+- Decidere se accorciare le due frasi del Facile da 6 righe: "stessa merenda" (orsacchiotto) e "in squadra insieme… mmm" (albero).
+- Riprovare le nuove frasi sulle altre misure di schermo.

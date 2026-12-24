@@ -10,18 +10,19 @@
 const DIFFS = {
   easy: {
     key: 'easy', label: 'Facile', rows: 3, cols: 3,
-    types: ['neighbors', 'accuse'],
-    special: [], minSpecial: 0
+    types: ['accuse', 'rel'],               // niente posizioni: ognuno parla di sé o di un altro (vedi easyClues)
   },
   medium: {
     key: 'medium', label: 'Medio', rows: 3, cols: 3,
-    types: ['neighbors', 'accuse', 'rowCount', 'colCount', 'rel'],
-    special: ['rowCount', 'colCount', 'rel'], minSpecial: 3
+    types: ['neighbors', 'accuse', 'rowCount', 'colCount', 'rel', 'duo', 'cmp', 'otherNb', 'zone'],
+    special: ['duo', 'cmp', 'otherNb', 'zone'], minSpecial: 5,
+    grade: 1                              // serve almeno un «supponiamo che», mai uno dentro l'altro
   },
   hard: {
     key: 'hard', label: 'Difficile', rows: 3, cols: 3,
-    types: ['neighbors', 'accuse', 'rowCount', 'colCount', 'rel', 'rowPar', 'colPar'],
-    special: ['rowPar', 'colPar'], minSpecial: 2
+    types: ['neighbors', 'accuse', 'rel', 'duo', 'otherNb', 'nbPar', 'rowPar', 'colPar', 'cmp', 'zone'],
+    special: ['nbPar'], minSpecial: 2,
+    grade: 2                              // servono supposizioni una dentro l'altra
   }
 };
 
@@ -63,6 +64,34 @@ function otherValue(max, actual) {            // numero casuale in 0..max divers
   return v;
 }
 
+/* indizi che indicano una posizione: al massimo MAX_PLACES per griglia, il resto parla di persone */
+const PLACES = ['rowCount', 'colCount', 'rowPar', 'colPar', 'cmp', 'zone'], MAX_PLACES = 2, MAX_SAME = 2;
+/* sceglie il tipo per la casella i: niente più di MAX_SAME frasi dello stesso tipo, né troppe posizioni */
+function pickType(pool, clues, i) {
+  const used = clues.filter((c, k) => k !== i && c).map(c => c.type);
+  const full = used.filter(t => PLACES.includes(t)).length >= MAX_PLACES;
+  const free = pool.filter(t => !(full && PLACES.includes(t)) && used.filter(u => u === t).length < MAX_SAME);
+  return free.length ? pick(free) : 'accuse';
+}
+/* zone della griglia 3×3 */
+const ZONES = { corners: [0, 2, 6, 8], cross: [1, 3, 4, 5, 7] };
+const lineCells = (axis, l, g) => axis === 'row' ? rowCells(l, g) : colCells(l, g);
+/* le caselle di cui un indizio conta gli infiltrati (null se non è un conteggio) */
+function counted(cl, g) {
+  switch (cl.type) {
+    case 'rowCount': return rowCells(cl.line, g);
+    case 'colCount': return colCells(cl.line, g);
+    case 'otherNb':  return neighborsOf(cl.target, g);
+    case 'zone':     return ZONES[cl.zone];
+  }
+  return null;
+}
+/* «siamo infiltrati tutti, me compreso»: è accusarsi da sé, anche se detto da chi mente */
+function confesses(cl, g) {
+  const set = counted(cl, g);
+  return !!set && set.includes(cl.self) && cl.n === set.length;
+}
+
 /* ---------- Indizi ----------
    Ogni indizio: { type, self, ...parametri }.
    evalClue(clue, cfg, g) → true/false: verità dell'affermazione
@@ -74,6 +103,14 @@ function evalClue(cl, cfg, g) {
     case 'rowCount':  return countBad(cfg, rowCells(cl.line, g)) === cl.n;
     case 'colCount':  return countBad(cfg, colCells(cl.line, g)) === cl.n;
     case 'rel':       return (cfg[cl.self] === cfg[cl.target]) === cl.same;
+    case 'duo':       return cl.mode === 'same' ? cfg[cl.a] === cfg[cl.b] : cl.mode === 'one' ? cfg[cl.a] !== cfg[cl.b] : cfg[cl.a] || cfg[cl.b];
+    case 'cmp': {
+      const x = countBad(cfg, lineCells(cl.axis, cl.l1, g)), y = countBad(cfg, lineCells(cl.axis, cl.l2, g));
+      return cl.mode === 'more' ? x > y : x === y;
+    }
+    case 'nbPar':     return (countBad(cfg, neighborsOf(cl.target, g)) % 2 === 1) === cl.odd;
+    case 'otherNb':
+    case 'zone':      return countBad(cfg, counted(cl, g)) === cl.n;
     case 'rowPar':    return (countBad(cfg, rowCells(cl.line, g)) % 2 === 1) === cl.odd;
     case 'colPar':    return (countBad(cfg, colCells(cl.line, g)) % 2 === 1) === cl.odd;
   }
@@ -82,14 +119,15 @@ function evalClue(cl, cfg, g) {
 
 const CLUE_LEN = 44;   // lunghezza obiettivo: così tutte le deposizioni occupano due righe simili
 const CLUE_TOL = 7;    // scarto ammesso, per variare le frasi
+const CLUE_MAX = 60;   // lunghezza massima di una deposizione
 const GENERIC_FRAMES = ['Ve lo giuro: {c}!', 'Parola mia: {c}.', 'Fidatevi: {c}.'];   // solo per i test in Node, dove phrases.js non c'è
 const upFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 const lowFirst = t => t.charAt(0).toLowerCase() + t.slice(1);
 
-/* Sceglie a caso tra le frasi vicine alla lunghezza obiettivo; se nessuna lo è, prende la più vicina. */
-function bestClue(cands) {
+/* Sceglie a caso tra le frasi vicine alla lunghezza obiettivo (entro tol); se nessuna lo è, prende la più vicina. */
+function bestClue(cands, tol = CLUE_TOL) {
   const d = t => Math.abs(t.length - CLUE_LEN), best = Math.min(...cands.map(d));
-  return pick(cands.filter(t => d(t) <= Math.max(best, CLUE_TOL)));
+  return pick(cands.filter(t => d(t) <= Math.max(best, tol)));
 }
 function dress(claims) {
   const out = [];
@@ -105,6 +143,11 @@ function clueClaims(cl, g, ch) {
   const there = n => n === 0 ? 'non c’è nessun infiltrato' : n === 1 ? 'c’è un solo infiltrato' : 'ci sono ' + n + ' infiltrati';
   const area = cl.type === 'rowCount' || cl.type === 'rowPar' ? 'riga ' + rowLetter(cl.line) : 'colonna ' + (cl.line + 1);
   switch (cl.type) {
+    case 'duo': return [ref(cl.a) + (cl.mode === 'same' ? ' e ' + ref(cl.b) + ' sono alleati' : cl.mode === 'one' ? ' e ' + ref(cl.b) + ' sono rivali' : ' o ' + ref(cl.b) + ' è infiltrato')];
+    case 'cmp': return ['la ' + (cl.axis === 'row' ? 'riga ' + rowLetter(cl.l1) : 'colonna ' + (cl.l1 + 1)) + (cl.mode === 'more' ? ' ne ha più della ' : ' ne ha quanti la ') + (cl.axis === 'row' ? rowLetter(cl.l2) : cl.l2 + 1)];
+    case 'nbPar': return [ref(cl.target) + ' ha vicini infiltrati in numero ' + (cl.odd ? 'dispari' : 'pari')];
+    case 'otherNb': return [ref(cl.target) + ' ha ' + cl.n + ' vicini infiltrati'];
+    case 'zone': return [(cl.zone === 'corners' ? 'agli angoli' : 'nella croce') + ' ci sono ' + cl.n + ' infiltrati'];
     case 'neighbors':
       return cl.n === 0 ? ['nessun vicino è un infiltrato', 'nessuno dei miei vicini è infiltrato']
            : cl.n === 1 ? ['ho un solo vicino infiltrato', 'un solo mio vicino è infiltrato']
@@ -139,13 +182,18 @@ function clueKey(cl) {
     case 'accuse':    return cl.bad ? 'acBad' : 'acGood';
     case 'rowCount': case 'colCount': return cl.n === 0 ? 'c0' : cl.n === 1 ? 'c1' : 'cN';
     case 'rel':       return cl.same ? 'rs' : 'rd';
+    case 'duo':       return cl.mode === 'same' ? 'duoSame' : cl.mode === 'one' ? 'duoOne' : 'duoAny';
+    case 'cmp':       return cl.mode === 'more' ? 'cmpMore' : 'cmpEq';
+    case 'nbPar':     return cl.odd ? 'nbOdd' : 'nbEven';
+    case 'otherNb':   return cl.n === 0 ? 'on0' : cl.n === 1 ? 'on1' : 'onN';
+    case 'zone':      return (cl.zone === 'corners' ? 'ang' : 'cro') + (cl.n === 0 ? '0' : cl.n === 1 ? '1' : 'N');
     default:          return cl.odd ? 'po' : 'pe';
   }
 }
 /* Deposizione scritta nella voce del personaggio (null solo se manca phrases.js) */
 function voiceClue(cl, g, ch) {
   const v = typeof VOICES !== 'undefined' && VOICES[ch[cl.self][0]];
-  const models = v && v.says[clueKey(cl)];
+  const models = v && (cl.easy ? v.easy : v.says)[clueKey(cl)];
   if (!models) return null;
   const f = cl.target === undefined ? 0 : ch[cl.target][3] === 'f' ? 1 : 0;
   const r = cl.target === undefined ? '' : ch[cl.target][2];
@@ -154,7 +202,23 @@ function voiceClue(cl, g, ch) {
   const out = models.map(m => m.replace(/\{(\w+)\}/g, (_, k) => map[k]).replace(/^./, c => c.toUpperCase()));
   return bestClue(out);
 }
+/* Indizi complessi: frase comune (EXTRA) con il lessico e l'intercalare del personaggio.
+   L'intercalare fa riconoscere chi parla: manca solo se con ogni intercalare la frase supera CLUE_MAX. */
+function extraClue(cl, g, ch) {
+  if (typeof EXTRA === 'undefined' || !EXTRA[clueKey(cl)]) return null;
+  const id = ch[cl.self][0], v = VOICES[id], name = i => i === undefined ? '' : ch[i][2];
+  const line = l => cl.axis === 'row' ? 'riga ' + rowLetter(l) : 'colonna ' + (l + 1);
+  const map = { x: name(cl.a !== undefined ? cl.a : cl.target), y: name(cl.b), sg: v.sg, pl: v.pl, n: cl.n,
+    a: cl.axis ? line(cl.l1) : '', b: cl.axis ? line(cl.l2) : '' };
+  const bodies = EXTRA[clueKey(cl)].map(m => m.replace(/\{(\w+)\}/g, (_, k) => map[k]));
+  const voiced = PREFIX[id].flatMap(p => bodies.map(b => p + b)).filter(t => t.length <= CLUE_MAX);
+  const tol = cl.type === 'nbPar' ? CLUE_MAX - CLUE_LEN : CLUE_TOL;      // vicini pari o dispari: frasi lunghe, valgono tutte quelle entro CLUE_MAX
+  return bestClue((voiced.length ? voiced : bodies)
+    .map(t => upFirst(t).replace(/([!?] )(.)/g, (_, p, c) => p + c.toUpperCase())), tol);
+}
 function clueText(cl, g, ch) {
+  const extra = extraClue(cl, g, ch);
+  if (extra) return extra;
   return voiceClue(cl, g, ch) || dress(clueClaims(cl, g, ch));
 }
 
@@ -163,6 +227,19 @@ function makeClue(type, i, wantTrue, sol, g) {
   const n = g.rows * g.cols;
   const otherCell = () => { let t; do { t = rnd(n); } while (t === i); return t; };
   switch (type) {
+    case 'duo': case 'cmp': case 'otherNb': case 'nbPar': case 'zone': {
+      const others = [...Array(n).keys()].filter(k => k !== i);
+      for (let t = 0; t < 60; t++) {                    // parametri a caso finché la frase è vera (o falsa) come serve
+        const cl = { type, self: i };
+        if (type === 'duo') { const [a, b] = shuffle(others); Object.assign(cl, { a, b, mode: pick(['same', 'one', 'any']) }); }
+        if (type === 'cmp') { const [l1, l2] = shuffle([0, 1, 2]); Object.assign(cl, { axis: pick(['row', 'col']), l1, l2, mode: pick(['more', 'eq']) }); }
+        if (type === 'otherNb') { cl.target = pick(others); cl.n = rnd(neighborsOf(cl.target, g).length + 1); }
+        if (type === 'nbPar') { cl.target = pick(others); cl.odd = Math.random() < .5; }
+        if (type === 'zone') { cl.zone = pick(['corners', 'cross']); cl.n = rnd(ZONES[cl.zone].length + 1); }
+        if (evalClue(cl, sol, g) === wantTrue && !confesses(cl, g)) return cl;
+      }
+      return makeClue('accuse', i, wantTrue, sol, g);
+    }
     case 'neighbors': {
       const nb = neighborsOf(i, g), actual = countBad(sol, nb);
       return { type, self: i, n: wantTrue ? actual : otherValue(nb.length, actual) };
@@ -173,11 +250,13 @@ function makeClue(type, i, wantTrue, sol, g) {
     }
     case 'rowCount': {
       const line = rnd(g.rows), actual = countBad(sol, rowCells(line, g));
-      return { type, self: i, line, n: wantTrue ? actual : otherValue(g.cols, actual) };
+      const cl = { type, self: i, line, n: wantTrue ? actual : otherValue(g.cols, actual) };
+      return confesses(cl, g) ? makeClue('accuse', i, wantTrue, sol, g) : cl;
     }
     case 'colCount': {
       const line = rnd(g.cols), actual = countBad(sol, colCells(line, g));
-      return { type, self: i, line, n: wantTrue ? actual : otherValue(g.rows, actual) };
+      const cl = { type, self: i, line, n: wantTrue ? actual : otherValue(g.rows, actual) };
+      return confesses(cl, g) ? makeClue('accuse', i, wantTrue, sol, g) : cl;
     }
     case 'rel': {
       const target = otherCell(), actual = sol[i] === sol[target];
@@ -216,6 +295,53 @@ function solve(clues, g, limit) {
 }
 const countSolutions = (clues, g, limit = 2) => solve(clues, g, limit).length;
 
+/* ---------- Facile: ognuno parla di sé o di un altro ----------
+   Solo accuse, difese e «io e un altro, stessa squadra o no». Nessuno si accusa da sé.
+   Il generatore ritenta finché la soluzione è unica. */
+const easyClues = (sol, cfg) => sol.map((bad, i) =>
+  Object.assign(makeClue(pick(cfg.types), i, !bad, sol, cfg), { easy: true }));
+
+/* ---------- Quanto è difficile ----------
+   Ragiona come un giocatore: un indizio alla volta, poi «supponiamo che…».
+   0 = basta leggere, 1 = servono supposizioni, 2 = non bastano nemmeno quelle (una dentro l'altra). */
+function grade(clues, g) {
+  const n = g.rows * g.cols, all = [...Array(1 << n).keys()];
+  const fits = clues.map((cl, i) => all.filter(m => {
+    const cfg = Array.from({ length: n }, (_, k) => (m >> k & 1) === 1);
+    return evalClue(cl, cfg, g) !== cfg[i];
+  }));
+  const propagate = k => {                              // k = { mask: caselle note, val: chi è infiltrato }
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const list of fits) {
+        let and = -1, or = 0;
+        for (const m of list) if ((m & k.mask) === k.val) { and &= m; or |= m; }
+        if (and === -1 && !or) return false;            // contraddizione
+        const sure = ((and | ~or) & ((1 << n) - 1)) & ~k.mask;
+        if (sure) { k.mask |= sure; k.val |= and & sure; changed = true; }
+      }
+    }
+    return true;
+  };
+  const k = { mask: 0, val: 0 }, full = (1 << n) - 1;
+  propagate(k);
+  let level = 0;
+  for (let stuck = false; k.mask !== full && !stuck;) {
+    stuck = true;
+    for (let j = 0; j < n && stuck; j++) {
+      const bit = 1 << j;
+      if (k.mask & bit) continue;
+      for (const v of [bit, 0]) {
+        if (propagate({ mask: k.mask | bit, val: k.val | v })) continue;
+        k.mask |= bit; k.val |= bit ^ v; propagate(k);  // l'ipotesi cade: è vero il contrario
+        level = 1; stuck = false;
+        break;
+      }
+    }
+  }
+  return k.mask === full ? level : 2;
+}
+
 /* ---------- Generatore ---------- */
 function generateLevel(diffKey) {
   const g = DIFFS[diffKey], n = g.rows * g.cols;
@@ -225,12 +351,18 @@ function generateLevel(diffKey) {
     const nBad = Math.max(2, Math.floor(n * 0.3)) + rnd(Math.ceil(n * 0.25));
     const sol = shuffle(Array.from({ length: n }, (_, k) => k < nBad));
 
+    if (diffKey === 'easy') {
+      const clues = easyClues(sol, g);
+      if (countSolutions(clues, g) === 1) return buildLevel(diffKey, g, sol, clues);
+      continue;
+    }
+
     // 2. un indizio per casella: vero se onesta, falso se infiltrata
     const special = new Set(shuffle([...Array(n).keys()]).slice(0, g.minSpecial));
     const clues = [];
     for (let i = 0; i < n; i++) {
       const pool = special.has(i) ? g.special : g.types;
-      clues.push(makeClue(pick(pool), i, !sol[i], sol, g));
+      clues.push(makeClue(pickType(pool, clues, i), i, !sol[i], sol, g));
     }
 
     // 3. riparazione: finché esiste un'altra soluzione, cambia un indizio che non la elimina
@@ -238,7 +370,7 @@ function generateLevel(diffKey) {
       const sols = solve(clues, g, 2);
       if (sols.length === 1) {
         const usedSpecial = clues.filter(c => g.special.includes(c.type)).length;
-        if (usedSpecial >= g.minSpecial) return buildLevel(diffKey, g, sol, clues);
+        if (usedSpecial >= g.minSpecial && (g.grade === undefined || grade(clues, g) === g.grade)) return buildLevel(diffKey, g, sol, clues);
         break;
       }
       const alt = sols.find(s => s.some((v, k) => v !== sol[k]));
@@ -247,7 +379,7 @@ function generateLevel(diffKey) {
       for (let i = 0; i < n; i++) if (evalClue(clues[i], alt, g) !== alt[i]) survivors.push(i);
       const i = pick(survivors);
       for (let t = 0; t < 40; t++) {
-        const cand = makeClue(pick(g.types), i, !sol[i], sol, g);
+        const cand = makeClue(pickType(g.types, clues, i), i, !sol[i], sol, g);
         if (evalClue(cand, alt, g) === alt[i]) { clues[i] = cand; break; }   // ora l'altra soluzione cade
       }
     }
@@ -268,7 +400,7 @@ function buildLevel(diffKey, g, sol, clues) {
 
 /* Esporta per i test in Node */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { DIFFS, generateLevel, solve, countSolutions, evalClue, makeClue };
+  module.exports = { DIFFS, generateLevel, solve, countSolutions, evalClue, makeClue, grade, confesses };
 }
 
 /* ==========================================================
