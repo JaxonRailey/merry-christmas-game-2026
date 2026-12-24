@@ -541,7 +541,7 @@ if (typeof document !== 'undefined') {
     if (S.over) return;
     if (S.locked[i]) {
       shakeWho($('grid').children[i], 0);
-      cardSound(i); setMessage('Questa casella è stata svelata dall’aiuto, quindi purtroppo non si può più cambiare.', 'info'); return; }
+      cardSound(i); setMessage('Questa casella è stata svelata dall’aiuto, quindi purtroppo non si può più cambiare', 'info'); return; }
     S.marks[i] = (S.marks[i] + 1) % 3;          // neutro → onesto → infiltrato → neutro
     buzz(12);
     if (!allDecided()) cardSound(i);             // se la griglia è completa si sente solo l'esito
@@ -595,7 +595,7 @@ if (typeof document !== 'undefined') {
     FX.burst(x, y, 24, 380); FX.ring(x, y, r.width);
     buzz(25);
     const cc = S.level.cells[i], f = cc.gender === 'f', nm = cc.ref.charAt(0).toUpperCase() + cc.ref.slice(1);
-    setMessage(nm + ' è ' + (S.level.sol[i] ? (f ? 'un’infiltrata' : 'un infiltrato') : (f ? 'onesta' : 'onesto')) + ': ti ho dato una mano, ma la casella ora resta bloccata.', 'info');
+    setMessage(nm + ' è ' + (S.level.sol[i] ? (f ? 'un’infiltrata' : 'un infiltrato') : (f ? 'onesta' : 'onesto')) + ': ti ho dato una mano, ma la casella ora resta bloccata', 'info');
     autoCheck();
   }
 

@@ -111,7 +111,7 @@ svg {
   border-radius: 12px;
 }
 
-/* sfondo: cielo ghiacciato + colline di neve + neve che cade */
+/* sfondo: cielo ghiacciato + neve che cade; di notte anche le colline */
 .sky {
   position: fixed;
   inset: 0;
@@ -180,9 +180,9 @@ svg {
   }
 }
 
-/* la scena ha il suo terreno */
-[data-screen="scene"]:not(.night) .hills {
-  visibility: hidden;
+/* di giorno solo cielo: le colline restano nella notte, sotto la casa degli auguri */
+body:not(.night) .hills {
+  display: none;
 }
 
 .snow {

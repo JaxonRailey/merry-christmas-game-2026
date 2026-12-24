@@ -153,6 +153,7 @@ const SantaScene = (() => {
     const r = runness(s.vx), sw = -Math.cos(TAU * s.ph);   // braccio opposto alla gamba dello stesso lato
     let a = sw * (sw > 0 ? lerp(.25, .5, r) : lerp(.35, .8, r)) + .05, bend = lerp(.3, .9, r) + .15 * sw;
     let fa = null, fb = .5;                                // braccio lontano: di norma regge il laccio del sacco
+    let elbow = -1;                                        // lato del gomito vicino (vedi joint)
     if (s.slide) {                                         // braccia larghe a cercare l'equilibrio, in controtempo
       const k = sm(s.slide.t / .22) * Math.exp(-s.slide.t * .55), w = Math.sin(s.slide.t * 9);
       a = lerp(a, 1.55 + .7 * w, k); bend = lerp(bend, .35, k);
@@ -176,6 +177,7 @@ const SantaScene = (() => {
       const flick = bump(s.seatT, T_GO - .55, T_GO - .15), reins = .2 - .35 * flick, hello = 3.93 + .3 * Math.sin(s.seatT * 13);
       const d = lerp(reins, hello, wave), len = 23;
       const sit = ramp(s.seatT, 0, .3);
+      elbow = lerp(-1, 1, ramp(d, 1.2, 2.8));              // a braccio alzato il gomito va in basso, verso l'esterno
       nh = [lerp(nh[0], near[0] + len * Math.cos(d), sit), lerp(nh[1], near[1] + len * Math.sin(d), sit)];
       fh = [lerp(fh[0], far[0] + 12 - 5 * bump(s.seatT, T_GO - .5, T_GO - .1), sit), lerp(fh[1], far[1] + 11 - 13 * bump(s.seatT, T_GO - .55, T_GO - .15), sit)];
     }
@@ -198,7 +200,7 @@ const SantaScene = (() => {
     }
     const reach = (sh, to) => { const d = Math.hypot(to[0] - sh[0], to[1] - sh[1]), m = (ARM1 + ARM2) * .995; return d > m ? [sh[0] + (to[0] - sh[0]) * m / d, sh[1] + (to[1] - sh[1]) * m / d] : to; };
     nh = reach(near, nh); fh = reach(far, fh);
-    return { near, far, nh, fh, a, bend, handN: at(B.hip, ...nh), handF: at(B.hip, ...fh) };
+    return { near, far, nh, fh, elbow, a, bend, handN: at(B.hip, ...nh), handF: at(B.hip, ...fh) };
   }
 
   /* ---------- gambe: i piedi si piantano nel mondo, così non scivolano mai ---------- */
@@ -678,7 +680,7 @@ const SantaScene = (() => {
       shapeNow('#fdfeff');
     });
     drawHead(s, B);
-    ctx.save(); ctx.transform(...B.hip); arm(P.near, P.nh, -1, false); ctx.restore();
+    ctx.save(); ctx.transform(...B.hip); arm(P.near, P.nh, P.elbow, false); ctx.restore();
   }
 
   function drawHead(s, B) {
